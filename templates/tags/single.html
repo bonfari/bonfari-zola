@@ -1,13 +1,13 @@
 {% extends "blog.html" %}
 
-{% block title %}Onderwerp: {{ term.name }}{% if paginator.current_index > 1 %}, pagina {{ paginator.current_index }}{% endif %} - {{ config.title }}{% endblock title %}
+{% block title %}{{ trans(key="topic", lang=lang) }} {{ term.name }}{% if paginator.current_index > 1 %}, {{ trans(key="page_n", lang=lang) }} {{ paginator.current_index }}{% endif %} - {{ config.title }}{% endblock title %}
 {% block heading %}{{ term.name }}{% endblock heading %}
 
-{% block lead %}Berichten van Stichting Bonfari over {{ term.name }}.{% endblock lead %}
+{% block lead %}{{ trans(key="posts_about", lang=lang) }} {{ term.name }}.{% endblock lead %}
 
 {% block share_meta %}
-<meta name="description" content="Berichten van Stichting Bonfari over {{ term.name }}.">
+<meta name="description" content="{{ trans(key="posts_about", lang=lang) }} {{ term.name }}.">
 <meta property="og:title" content="{{ term.name }} - {{ config.title }}">
-<meta property="og:description" content="Berichten van Stichting Bonfari over {{ term.name }}.">
+<meta property="og:description" content="{{ trans(key="posts_about", lang=lang) }} {{ term.name }}.">
 <meta property="og:image" content="{{ <share_card title={term.name} image="header-bg.jpg" /> }}">
 {% endblock share_meta %}

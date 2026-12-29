@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
-{% block title %}Onderwerpen - {{ config.title }}{% endblock title %}
-{% block heading %}Onderwerpen{% endblock heading %}
+{% block title %}{{ trans(key="topics", lang=lang) }} - {{ config.title }}{% endblock title %}
+{% block heading %}{{ trans(key="topics", lang=lang) }}{% endblock heading %}
 
 {% block content %}
 <div class="container narrow">

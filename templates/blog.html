@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}{{ section.title }}{% if paginator.current_index > 1 %}, pagina {{ paginator.current_index }}{% endif %} - {{ config.title }}{% endblock title %}
+{% block title %}{{ section.title }}{% if paginator.current_index > 1 %}, {{ trans(key="page_n", lang=lang) }} {{ paginator.current_index }}{% endif %} - {{ config.title }}{% endblock title %}
 {% block heading %}{{ section.title }}{% endblock heading %}
 {% block lead %}{{ section.description }}{% endblock lead %}
 
@@ -18,17 +18,17 @@
     <div class="col-lg-8">
       <div class="card-grid">{% for page in paginator.pages %}{{ <post_item post={page} /> }}{% endfor %}</div>
       {% if paginator.previous or paginator.next %}
-      <nav class="pager" aria-label="Pagina's">
-        {% if paginator.previous %}<a class="btn btn-primary" href="{{ paginator.previous }}">&larr; Nieuwer</a>{% endif %}
-        {% if paginator.next %}<a class="btn btn-primary ml-auto" href="{{ paginator.next }}">Ouder &rarr;</a>{% endif %}
+      <nav class="pager" aria-label="{{ trans(key="pages", lang=lang) }}">
+        {% if paginator.previous %}<a class="btn btn-primary" href="{{ paginator.previous }}">&larr; {{ trans(key="newer", lang=lang) }}</a>{% endif %}
+        {% if paginator.next %}<a class="btn btn-primary ml-auto" href="{{ paginator.next }}">{{ trans(key="older", lang=lang) }} &rarr;</a>{% endif %}
       </nav>
       {% endif %}
     </div>
     <aside class="col-lg-4">
       <div class="topic-nav">
-      <h2>Onderwerpen</h2>
-      <a class="tag" href="{{ get_url(path="/blog/") }}">alles</a>
-      {% set tags = get_taxonomy(kind="tags") %}{% for tag in tags.items %}<a class="tag" href="{{ tag.permalink }}">{{ tag.name }}</a> {% endfor %}
+      <h2>{{ trans(key="topics", lang=lang) }}</h2>
+      <a class="tag" href="{{ get_url(path="/blog/", lang=lang, trailing_slash=true) }}">{{ trans(key="all", lang=lang) }}</a>
+      {% set tags = get_taxonomy(kind="tags", lang=lang) %}{% for tag in tags.items %}<a class="tag" href="{{ tag.permalink }}">{{ tag.name }}</a> {% endfor %}
       </div>
     </aside>
   </div>

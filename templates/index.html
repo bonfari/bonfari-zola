@@ -4,23 +4,23 @@
 <div class="site-heading">
   <h1>{{ config.title }}</h1>
   <p class="subheading">{{ config.description }}</p>
-  <p class="lead">Welkom! Wij zijn ervan overtuigd dat vrijwilligerswerk beter kan. Dat proberen we na te leven in alles wat we als stichting doen, vooral in onze projecten in Gambia. Leuk dat je even meekijkt.</p>
-  <a class="btn btn-primary" href="{{ get_url(path="/projecten/") }}">Bekijk de projecten</a>
-  <a class="btn btn-outline-light" href="{{ get_url(path="/doelvisie/") }}">Onze visie</a>
+  <p class="lead">{{ trans(key="welcome", lang=lang) }}</p>
+  <a class="btn btn-primary" href="{{ get_url(path="/projecten/", lang=lang, trailing_slash=true) }}">{{ trans(key="view_projects", lang=lang) }}</a>
+  <a class="btn btn-outline-light" href="{{ get_url(path="/doelvisie/", lang=lang, trailing_slash=true) }}">{{ trans(key="our_vision", lang=lang) }}</a>
 </div>
 {% endblock header_content %}
 
 {% block content %}
-{% set project_section = get_section(path="projecten/_index.md") %}
-{% set news = get_section(path="blog/_index.md") %}
+{% set project_section = get_section(path="projecten/_index.md", lang=lang) %}
+{% set news = get_section(path="blog/_index.md", lang=lang) %}
 {% set projects = project_section.pages %}
 {% set open = [p for p in projects if not p.extra.afgerond] %}
 {% set done = [p for p in projects if p.extra.afgerond] %}
 {% set shown = [...open, ...done] %}{% set shown = shown[:4] %}
 <section class="container page-section">
-  <h2>Onze projecten</h2>
+  <h2>{{ trans(key="our_projects", lang=lang) }}</h2>
   <div class="card-grid">{% for project in shown %}{{ <project_card project={project} /> }}{% endfor %}</div>
-  <p class="text-center"><a class="btn btn-secondary" href="{{ get_url(path="/projecten/") }}">Alle projecten</a></p>
+  <p class="text-center"><a class="btn btn-secondary" href="{{ get_url(path="/projecten/", lang=lang, trailing_slash=true) }}">{{ trans(key="all_projects", lang=lang) }}</a></p>
 </section>
 <section class="page-section tinted">
   <div class="container">
@@ -31,13 +31,15 @@
     </div>
   </div>
 </section>
+{% if news.pages | length > 1 %}
 <section class="container page-section">
-  <h2>Laatste nieuws</h2>
+  <h2>{{ trans(key="latest_news", lang=lang) }}</h2>
   <div class="card-grid">
     {% for post in news.pages[:8] %}
     {{ <post_item post={post} /> }}
     {% endfor %}
   </div>
-  <p class="text-center"><a class="btn btn-secondary" href="{{ get_url(path="/blog/") }}">Alle berichten</a></p>
+  <p class="text-center"><a class="btn btn-secondary" href="{{ get_url(path="/blog/", lang=lang, trailing_slash=true) }}">{{ trans(key="all_posts", lang=lang) }}</a></p>
 </section>
+{% endif %}
 {% endblock content %}
