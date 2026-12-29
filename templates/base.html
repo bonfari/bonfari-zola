@@ -2,6 +2,7 @@
 {% elif section is defined %}{% set translations = section.translations %}{% set source = section.relative_path %}{% set draft = false %}
 {% else %}{% set translations = [] %}{% set source = "" %}{% set draft = true %}{% endif %}
 {% if not draft and translations | length < 2 and source is not starting_with(pat="blog/") %}{{ throw(message="Vertaling ontbreekt / translation missing: " ~ source) }}{% endif %}
+{% if page is defined and not page.title and (source is starting_with(pat="blog/") or source is starting_with(pat="projecten/")) %}{{ throw(message="Titel ontbreekt / title missing: " ~ source) }}{% endif %}
 {% set other = "en" if lang == "nl" else "nl" %}
 {% set_global other_url = get_url(path="/type/financien/" if term is defined and term.slug == "financien" else "/", lang=other, trailing_slash=true) %}
 {% for t in translations %}{% if t.lang == other %}{% set_global other_url = t.permalink %}{% endif %}{% endfor %}
