@@ -9,5 +9,5 @@
 <meta name="description" content="Berichten van Stichting Bonfari over {{ term.name }}.">
 <meta property="og:title" content="{{ term.name }} - {{ config.title }}">
 <meta property="og:description" content="Berichten van Stichting Bonfari over {{ term.name }}.">
-<meta property="og:image" content="https://res.cloudinary.com/bonfari/image/upload/c_fill,w_1200,h_630,f_jpg,q_auto/v1594670934/header-bg.jpg">
+<meta property="og:image" content="{{ <share_card title={term.name} image="header-bg.jpg" /> }}">
 {% endblock share_meta %}

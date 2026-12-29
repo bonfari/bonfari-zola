@@ -7,10 +7,9 @@
 {%- endcomponent person %}
 
 {% component post_item(post) %}
-{% set images = post.content | split(pat='<img') %}
 <a class="project-card" href="{{ post.permalink }}">
   <div class="project-card-photo">
-    {% if post.extra.image %}<img src="{{ <photo_url path={post.extra.image} opts="c_fill,g_auto,f_auto,q_auto,w_600,ar_3:2" /> }}" alt="">{% elif images | length > 1 %}{% set source = images[1] | split(pat='src="') %}{% set source = source[1] | split(pat='"') %}<img src="{{ source[0] | regex_replace(pattern="/upload/.*?(v[0-9]+/)", rep="/upload/c_fill,g_auto,f_auto,q_auto,w_600,ar_3:2/$1") | safe }}" alt="">{% else %}<img src="https://res.cloudinary.com/bonfari/image/upload/c_fill,f_auto,q_auto,w_600,ar_3:2/v1594670934/header-bg.jpg" alt="">{% endif %}
+    <img src="{{ <photo_url path={<page_photo page={post} />} opts="c_fill,g_auto,f_auto,q_auto,w_600,ar_3:2" /> }}" alt="">
   </div>
   <div class="project-card-text">
     <p class="post-meta">{{ post.date | date(format="d MMMM y", locale="nl") }}</p>
@@ -20,6 +19,11 @@
   </div>
 </a>
 {% endcomponent post_item %}
+
+{% component page_photo(page) -%}
+{% set images = page.content | split(pat='<img') -%}
+{% if page.extra.image %}{{ page.extra.image }}{% elif page.date and images | length > 1 %}{% set source = images[1] | split(pat='src="') %}{% set source = source[1] | split(pat='"') %}{{ source[0] | regex_replace(pattern="^.*/upload/.*?v[0-9]+/", rep="") }}{% else %}header-bg.jpg{% endif %}
+{%- endcomponent page_photo %}
 
 {% component photo_url(path: string, opts: string) -%}
 {% if path is starting_with(pat="/") %}{{ get_url(path=path) }}{% else %}https://res.cloudinary.com/bonfari/image/upload/{{ opts }}/v1594394902/{{ path }}{% endif %}
@@ -105,6 +109,6 @@
 {% elif page.extra.afgerond %}{% set message = "Kijk wat er met hulp van Stichting Bonfari is gelukt in Gambia: " ~ title ~ "." %}
 {% elif page.extra.donate %}{% set message = "Ik steun Stichting Bonfari, een kleine stichting met projecten in Gambia. Doe je mee?" %}
 {% else %}{% set message = title ~ ". Een bericht van Stichting Bonfari, een kleine stichting met projecten in Gambia." %}{% endif %}
-{% set image = <share_card title={title} image={page.extra.share_image or page.extra.image or "header-bg.jpg"} /> %}
+{% set image = <share_card title={title} image={page.extra.share_image or <page_photo page={page} />} /> %}
 {{ <share url={page.permalink} title={title} message={message} image={image} /> }}
 {% endcomponent share_page %}
