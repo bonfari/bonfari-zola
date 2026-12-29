@@ -1,5 +1,6 @@
 +++
 title = "Update schoolkraam"
+slug = "school-stall-update"
 date = 2022-04-03T07:47:18.842Z
 draft = false
 

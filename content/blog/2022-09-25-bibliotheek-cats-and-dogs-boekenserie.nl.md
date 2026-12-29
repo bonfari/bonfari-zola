@@ -1,5 +1,6 @@
 +++
 title = "Bibliotheek - Cats and Dogs boekenserie"
+slug = "cats-and-dogs-books"
 date = 2020-02-02T04:51:38.982Z
 draft = true
 

@@ -1,5 +1,6 @@
 +++
 title = "Nieuwsbrief december 2024"
+slug = "newsletter-december-2024"
 date = 2024-12-24T15:18:48.954Z
 draft = false
 

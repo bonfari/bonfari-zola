@@ -1,5 +1,6 @@
 +++
 title = "Aloe Vera: een brandwondencentrum en nog veel meer"
+slug = "aloe-vera-burns-centre"
 date = 2022-05-28T13:45:40.446Z
 draft = false
 

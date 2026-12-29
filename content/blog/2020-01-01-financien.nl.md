@@ -1,5 +1,6 @@
 +++
 title = "Jaarverslagen"
+slug = "annual-reports"
 date = 2025-05-31T19:00:26.536Z
 draft = false
 

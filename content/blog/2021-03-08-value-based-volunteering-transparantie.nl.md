@@ -1,5 +1,6 @@
 +++
 title = "Value-based Volunteering: Transparantie"
+slug = "value-based-volunteering-transparency"
 date = 2021-03-10T19:48:43.366Z
 draft = false
 

@@ -31,7 +31,6 @@
     </div>
   </div>
 </section>
-{% if news.pages | length > 1 %}
 <section class="container page-section">
   <h2>{{ trans(key="latest_news", lang=lang) }}</h2>
   <div class="card-grid">
@@ -41,5 +40,4 @@
   </div>
   <p class="text-center"><a class="btn btn-secondary" href="{{ get_url(path="/blog/", lang=lang, trailing_slash=true) }}">{{ trans(key="all_posts", lang=lang) }}</a></p>
 </section>
-{% endif %}
 {% endblock content %}

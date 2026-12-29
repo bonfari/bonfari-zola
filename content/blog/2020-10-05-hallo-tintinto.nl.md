@@ -1,5 +1,6 @@
 +++
 title = "Hallo Tintinto"
+slug = "hello-tintinto"
 date = 2016-09-15T12:42:21.550Z
 draft = false
 

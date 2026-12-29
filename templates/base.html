@@ -1,10 +1,10 @@
 {% if page is defined %}{% set translations = page.translations %}{% set source = page.relative_path %}{% set draft = page.draft %}
 {% elif section is defined %}{% set translations = section.translations %}{% set source = section.relative_path %}{% set draft = false %}
 {% else %}{% set translations = [] %}{% set source = "" %}{% set draft = true %}{% endif %}
-{% if not draft and translations | length < 2 and source is not starting_with(pat="blog/") %}{{ throw(message="Vertaling ontbreekt / translation missing: " ~ source) }}{% endif %}
+{% if not draft and translations | length < 2 %}{{ throw(message="Vertaling ontbreekt / translation missing: " ~ source) }}{% endif %}
 {% if page is defined and not page.title and (source is starting_with(pat="blog/") or source is starting_with(pat="projecten/")) %}{{ throw(message="Titel ontbreekt / title missing: " ~ source) }}{% endif %}
 {% set other = "en" if lang == "nl" else "nl" %}
-{% set_global other_url = get_url(path="/type/financien/" if term is defined and term.slug == "financien" else "/", lang=other, trailing_slash=true) %}
+{% set_global other_url = get_url(path="/type/" ~ term.slug ~ "/" if term is defined and taxonomy.name == "type" else "/", lang=other, trailing_slash=true) %}
 {% for t in translations %}{% if t.lang == other %}{% set_global other_url = t.permalink %}{% endif %}{% endfor %}
 <!DOCTYPE html>
 <html lang="{{ lang }}">
@@ -53,7 +53,7 @@
       <div class="collapse navbar-collapse" id="navbarResponsive">
         <ul class="navbar-nav ml-auto align-items-lg-center">
           {% for item in config.extra.clean_blog_menu %}
-          {% if not item.only or item.only == lang %}<li class="nav-item"><a class="nav-link" href="{{ get_url(path=item.url, lang=lang, trailing_slash=true) }}">{{ trans(key=item.name, lang=lang) }}</a></li>{% endif %}
+          <li class="nav-item"><a class="nav-link" href="{{ get_url(path=item.url, lang=lang, trailing_slash=true) }}">{{ trans(key=item.name, lang=lang) }}</a></li>
           {% endfor %}
           <li class="nav-item"><a class="nav-link" href="{{ other_url }}" hreflang="{{ other }}" lang="{{ other }}" data-lang="{{ other }}" aria-label="{{ "English" if other == "en" else "Nederlands" }}"><img class="flag" src="{{ get_url(path="/img/flag-" ~ other ~ ".svg") }}" alt="" width="18" height="12"> {{ other | upper }}</a></li>
           <li class="nav-item"><a class="btn btn-primary" href="{{ get_url(path="/doneren/", lang=lang, trailing_slash=true) }}">{{ trans(key="donate", lang=lang) }}</a></li>
@@ -96,7 +96,6 @@
 
   <script src="{{ get_url(path="js/jquery.min.js") }}"></script>
   <script src="{{ get_url(path="js/bootstrap.bundle.min.js") }}"></script>
-  <script src="{{ get_url(path="js/clean-blog.min.js") }}"></script>
   <script src="{{ get_url(path="js/copy.js") }}"></script>
 </body>
 

@@ -1,5 +1,6 @@
 +++
 title = "Bonfari werkt"
+slug = "bonfari-works"
 date = 2016-11-09T19:13:04.346Z
 draft = false
 

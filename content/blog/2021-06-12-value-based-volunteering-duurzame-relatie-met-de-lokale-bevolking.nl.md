@@ -1,5 +1,6 @@
 +++
 title = "Value-based Volunteering: Duurzame relatie met de lokale bevolking"
+slug = "value-based-volunteering-local-people"
 date = 2021-06-12T12:36:58.887Z
 draft = false
 

@@ -1,5 +1,6 @@
 +++
 title = "Schooltuin - ommuuring"
+slug = "school-garden-wall"
 date = 2022-02-01T05:09:15.552Z
 draft = true
 
