@@ -1,87 +1,43 @@
-{% extends "section.html" %}
+{% extends "base.html" %}
 
-{% block title %}{{ page.title }} - {{ config.title }}{% endblock %}
+{% block title %}{{ page.title or config.title }} - {{ config.title }}{% endblock title %}
+{% block heading %}{{ page.title or config.title }}{% endblock heading %}
+{% block og_type %}{{ "article" if page.date else "website" }}{% endblock og_type %}
 
-{% block headertitle %}
-<h1 class="page-heading">{{ page.title }}</h1>
+{% block canonical %}{% set parent = page.ancestors | last %}{% if page.date or parent == "_index.md" %}{{ page.permalink }}{% else %}{% set section = get_section(path=parent) %}{{ section.permalink }}{% endif %}{% endblock canonical %}
 
-{% endblock headertitle %}
+{% block share_meta %}
+{% set summary = (page.description or page.content) | striptags | trim | truncate(length=155) | replace(from='"', to="&quot;") %}
+<meta name="description" content="{{ summary | safe }}">
+<meta property="og:title" content="{{ page.title or config.title }}">
+<meta property="og:description" content="{{ summary | safe }}">
+<meta property="og:image" content="{{ <share_card title={page.title or config.title} image={page.extra.share_image or page.extra.image or "header-bg.jpg"} /> }}">
+<meta property="og:image:alt" content="{{ page.title or config.title }}">
+{% if page.date %}<meta property="article:published_time" content="{{ page.date }}">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":{{ page.title | json_encode | safe }},"datePublished":{{ page.date | json_encode | safe }},"inLanguage":"nl","mainEntityOfPage":{{ page.permalink | json_encode | safe }},"author":{"@type":"Organization","name":"Stichting Bonfari"},"publisher":{"@type":"NGO","name":"Stichting Bonfari","url":{{ config.base_url | json_encode | safe }}}}</script>{% endif %}
+{% endblock share_meta %}
 
 {% block content %}
-<!-- Post Content -->
-<article>
-  <div class="container-fluid">
-    <div class="row">
-
-      <div class="col-xl-8 col-lg-9 col-md-10 col-sm-11 col-xs-12 mx-auto">
-        <div class="row">
-          <div class="col-10">
-
-            <span class="meta sub-heading post-heading">
-              <div class="post-preview">
-                <p class="post-meta">Posted by
-                  {% if page.extra.author %}
-                  <a href="{{ get_url(path="/over")}}/{{page.extra.author | lower }}">{{page.extra.author}}
-                    {% else %}
-                    <a href="#">{{config.extra.author}}
-                      {% endif %}
-                    </a>
-                    {% if page.date %}
-                    on {{ page.date | date(format="%e %B %Y")}}
-                    {% endif %}
-                </p>
-              </div>
-            </span>
-
-            {% if page.extra.image %}
-            <div class="d-flex justify-content-center">
-              <a href="{{ page.permalink }}">
-                <img {% if class %}class="{{class}}" {% endif %} width="100%"
-                  src="https://res.cloudinary.com/bonfari/image/upload/c_fill,f_auto,q_auto,w_768,ar_3:2/v1594394902/{{page.extra.image}}"
-                  alt="{{page.extra.image}}">
-              </a>
-            </div>
-            {% endif %}
-            {{ page.content | safe }}
-          </div>
-          <div class="col-2">
-            <div class="posts">
-              <a href="">
-                <h4 class="post-title">Updates:</h4>
-              </a>
-              <p>
-                {% set section = get_section(path="blog/_index.md") %}
-
-                {% for blog in section.pages %}
-                  {% if blog.extra.project and blog.extra.project == page.title %}
-                  <a href="{{ blog.permalink }}">{{ blog.title }} ({{ blog.date | date(format="%Y-%m-%d") }})</a>
-                  {% endif %}
-                {% endfor %}
-              </p>
-            </div>
-            <div class="posts">
-              {% if page.taxonomies.tags %}
-                <a href="">
-                  <h4 class="post-title">Tags:</h4>
-                </a>
-                <div class="post-tags">
-                  <p>Tags:
-                    {% for tag in page.taxonomies.tags %}
-                    <a href="{{ get_taxonomy_url(kind="tags", name=tag) }}">#{{ tag }}</a>
-                    {% endfor %}
-                  </p>
-                </div>
-              {% endif %}
-            </div>
-          </div>
-        </div>
-
-
-
-
-        </div>
-      </div>
-    </div>
+<div class="container{% if not page.extra.donate %} narrow{% endif %}">
+  <div class="row">
+    <article class="{{ "col-lg-8" if page.extra.donate else "col-12" }}">
+      {% if page.date %}{{ <byline post={page} /> }}{% endif %}
+      <div class="prose">{{ page.content | safe }}</div>
+    </article>
+    {% if page.extra.donate %}<aside class="col-lg-4 donate-first">{{ <donate_box reference="Donatie" /> }}</aside>{% endif %}
   </div>
-</article>
+  {% if page.extra.project %}
+  {% set projects = get_section(path="projecten/_index.md") %}
+  {% for project in projects.pages %}{% if project.title == page.extra.project %}
+  <section class="project-part"><h2>Over dit project</h2><div class="card-grid">{{ <project_card project={project} /> }}</div></section>
+  {% endif %}{% endfor %}
+  {% endif %}
+  {{ <share_page page={page} /> }}
+  {% if page.date %}
+  <nav class="post-nav" aria-label="Meer berichten">
+    {% if page.higher %}<a href="{{ page.higher.permalink }}"><span>Ouder</span>{{ page.higher.title }}</a>{% endif %}
+    {% if page.lower %}<a class="ml-auto text-right" href="{{ page.lower.permalink }}"><span>Nieuwer</span>{{ page.lower.title }}</a>{% endif %}
+  </nav>
+  {% endif %}
+</div>
 {% endblock content %}

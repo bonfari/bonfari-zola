@@ -1,5 +1,6 @@
 +++
 title = "Microkrediet Amadou"
+description = "Een klein krediet voor de reparatie van een taxi, waarmee leraar Amadou voor zijn studie spaarde."
 date = 2017-03-14T18:39:46.422Z
 draft = false
 
@@ -8,6 +9,22 @@ col = "col-xs-12 col-sm-4"
 author = "Stichting Bonfari"
 image = "amadouxl"
 afgerond = true
+
+[[extra.facts]]
+label = "Waar"
+value = "Brufut, Gambia"
+
+[[extra.facts]]
+label = "Wat"
+value = "Microkrediet van € 280"
+
+[[extra.facts]]
+label = "Samen met"
+value = "Leraar Amadou Bah"
+
+[[extra.facts]]
+label = "Stand van zaken"
+value = "Afgerond, krediet afgelost"
 +++
 Amadou Bah is een wiskunde leraar uit Brufut, Gambia. Amadou is een goede vriend van Simon Riezebos geworden in zijn tijd in Gambia. Studeren is niet voor veel Gambianen weggelegd, hiervoor moet een student of geld hebben of goed presteren op school. Amadou behoorde tot de tweede categorie. Amadou heeft na zijn middelbare school een beurs gekregen om naar “colege” te gaan, waar hij wiskunde studeerde. Na zijn afstuderen is Amadou aan de slag gegaan als wiskunde leraar. 
 

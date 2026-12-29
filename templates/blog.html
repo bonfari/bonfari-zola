@@ -1,73 +1,36 @@
-{% extends "section.html" %}
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }}{% if paginator.current_index > 1 %}, pagina {{ paginator.current_index }}{% endif %} - {{ config.title }}{% endblock title %}
+{% block heading %}{{ section.title }}{% endblock heading %}
+{% block lead %}{{ section.description }}{% endblock lead %}
+
+{% block share_meta %}
+<meta name="description" content="{{ section.description }}">
+<meta property="og:title" content="{{ section.title }} - {{ config.title }}">
+<meta property="og:description" content="{{ section.description }}">
+<meta property="og:image" content="https://res.cloudinary.com/bonfari/image/upload/c_fill,w_1200,h_630,f_jpg,q_auto/v1594670934/header-bg.jpg">
+{% endblock share_meta %}
 
 {% block content %}
-<div class="container-fluid">
-    <div class="row">
-        <div class="col-xl-8 col-lg-9 col-md-10 col-sm-11 col-xs-12 mx-auto">
-            <div class="row">
-                {% block contentheader %}
-                {% endblock %}
-                <div class="col-10">
-                    <div class="posts">
-                        {% for page in paginator.pages %}
-                        <div class="post-preview">
-                            <a href="{{ page.permalink }}">
-                                <h4 class="post-title">{{ page.title }}</h4>
-                            </a>
-                            {% if page.date %}
-                            <p class="post-meta">Posted by
-                                {% if page.extra.author %}
-                                <a href="{{ get_url(path="/over")}}">{{page.extra.author}}
-                                    {% else %}
-                                    <a href="#"></a>{{config.extra.author}}
-                                    {% endif %}
-                                </a>
-                                on {{ page.date | date(format="%e %B %Y")}}
-                                <br>
-                                {% if page.taxonomies.tags %}
-                                Tags:
-                                {% for tag in page.taxonomies.tags %}
-                                <a href="{{ get_taxonomy_url(kind="tags", name=tag) }}">#{{ tag }}</a>
-                                {% endfor %}
-                                {% endif %}
-                            </p>
-                            {% endif %}
-
-
-                            <p class="post-summary">{{ page.summary | safe }} <a href="{{ page.permalink }}">Lees
-                                    verder...</a></p>
-                        </div>
-                        {% endfor %}
-                    </div>
-
-                    <!-- Paginator -->
-                    <div class="clearfix">
-                        {% if paginator.previous %}
-                        <a class="btn btn-primary float-left" href="{{ paginator.previous }}"> &larr; Newer Posts</a>
-                        {% endif %}
-                        {% if paginator.next %}
-                        <a class="btn btn-primary float-right" href="{{ paginator.next }}">Older Posts &rarr;</a>
-                        {% endif %}
-                    </div>
-                </div>
-                <div class="col-2">
-                    <div class="posts">
-                        <div class="post-preview">
-                            <a href="">
-                                <h4 class="post-title">Tags</h4>
-                            </a>
-                            <ul>
-                                {% set tags = get_taxonomy(kind="tags") %}
-                                <li><a href="/blog/">alles</a></li>
-                                {% for tag in tags.items %}
-                                <li><a href="{{ tag.permalink }}">{{ tag.name }}</a></li>
-                                {% endfor %}
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+<div class="container">
+  {% block before_posts %}{% endblock before_posts %}
+  <div class="row">
+    <div class="col-lg-8">
+      <div class="card-grid">{% for page in paginator.pages %}{{ <post_item post={page} /> }}{% endfor %}</div>
+      {% if paginator.previous or paginator.next %}
+      <nav class="pager" aria-label="Pagina's">
+        {% if paginator.previous %}<a class="btn btn-primary" href="{{ paginator.previous }}">&larr; Nieuwer</a>{% endif %}
+        {% if paginator.next %}<a class="btn btn-primary ml-auto" href="{{ paginator.next }}">Ouder &rarr;</a>{% endif %}
+      </nav>
+      {% endif %}
     </div>
+    <aside class="col-lg-4">
+      <div class="topic-nav">
+      <h2>Onderwerpen</h2>
+      <a class="tag" href="{{ get_url(path="/blog/") }}">alles</a>
+      {% set tags = get_taxonomy(kind="tags") %}{% for tag in tags.items %}<a class="tag" href="{{ tag.permalink }}">{{ tag.name }}</a> {% endfor %}
+      </div>
+    </aside>
+  </div>
 </div>
-{% endblock %}
+{% endblock content %}

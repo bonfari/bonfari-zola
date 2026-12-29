@@ -9,6 +9,7 @@ type = ["Blog"]
 [extra]
 author = "Stichting Bonfari"
 project = ""
+image = "blog/2024_12_schoolsponsoring.png"
 +++
 **Beste Bonfari familie,**
 
@@ -18,7 +19,7 @@ Met de kerst en de jaarwisseling in het vooruitzicht willen we graag even de tij
 
 Dankzij uw hulp hebben we verschillende[](https://bonfari.us13.list-manage.com/track/click?u=8fcd97d6b4c64a30cde8f37e0&id=0a9c682b9e&e=cce4688939) [succesvolle projecte](https://bonfari.us13.list-manage.com/track/click?u=8fcd97d6b4c64a30cde8f37e0&id=ef8db494b3&e=cce4688939)[n](https://bonfari.us13.list-manage.com/track/click?u=8fcd97d6b4c64a30cde8f37e0&id=b8af9cc04a&e=cce4688939) kunnen uitvoeren die tot vandaag de dag door de lokale bevolking doorgezet worden. Variërend van de aanleg van schoon water door het hele dorp, inclusief onderhoudscommissie en lokale waterbelasting  voor impact op de lange termijn, tot de inrichting van de bibliotheek en aanleg van een moestuin voor de lokale school. Uw bijdrage heeft een directe en blijvende impact gehad op talloze levens, en daar zijn we enorm dankbaar voor.
 
-# De uitbreiding van de Watertoren 
+## De uitbreiding van de Watertoren 
 
 **Vervolg van het waterproject in Tintinto**
 
@@ -42,7 +43,7 @@ Met de laatste fase van het project in zicht, richten we onze blik op de toekoms
 
 We willen iedereen bedanken die dit project mogelijk heeft gemaakt. Uw steun, of het nu financieel is of door vrijwilligerswerk, heeft een enorme impact gehad op het leven van de mensen in Tintinto. Samen maken we een verschil.
 
-# IT Literacy and Computer Lessons
+## IT Literacy and Computer Lessons
 
 Vanuit Bonfari hebben we de afgelopen jaren bijgedragen aan de basis IT behoeften voor de Sotokoi Tintinto Basic Cycle School. Dit hebben we gedaan om zowel de tientallen leraren als de duizenden leerlingen te ondersteunen op het gebied van IT.
 
@@ -60,7 +61,7 @@ We hebben twee manieren van aanpak overwogen: het aanschaffen van een lespakket 
 
 ![](https://res.cloudinary.com/bonfari/image/upload/v1735053850/blog/2024_12_ict.png)
 
-# Sponsoring schoolkinderen Tintinto
+## Sponsoring schoolkinderen Tintinto
 
 Sinds 2021 worden er 11 kinderen via Bonfari gesponsord, zie nieuwsbrief 2022. Deze kinderen gaan mede door deze sponsoring nog steeds naar school omdat ouders ze door deze financiële injectie niet thuis houden om daar te helpen.
 
@@ -76,13 +77,13 @@ Inmiddels betreft het nu nog 7 kinderen.
 
 ![](https://res.cloudinary.com/bonfari/image/upload/v1735053850/blog/2024_12_schoolsponsoring.png)
 
-# De Marktkraam
+## De Marktkraam
 
 Een van de projecten die erg goed blijkt te werken voor het stimuleren van de lokale economie is de bouw van een marktkraam. Een soortgelijke stichting, Dawda genaamd, heeft [een marktkraam gerealiseerd](https://www.dawdasg.nl/somita-consumer-shop/)  die binnen een aantal jaar na de initiële aanschaf volledig zelfvoorzienend was. Daarnaast zijn er ook minder voedseltekorten, is voeding goedkoper en gaat er zelfs een deel van de winst naar hun lokale medische post. Vanwege dit grote succes en een aanvraag vanuit de Village Development Committee (VDC) in Gambia staat dit project al een tijd hoog op onze lijst.
 
 Voordat we aan de uitbreiding van de watertoren begonnen, hadden we het plan om een soortgelijke marktkraam te realiseren maar destijds zou er een andere partij dit ook al van plan zijn geweest. Hierdoor hebben we destijds besloten om de uitbreiding watertoren prioriteit te geven maar inmiddels zijn de plannen voor de andere partij van de baan en hebben we besloten dat dit een juist vervolgproject is. Na het succes van de prettige remote samenwerking met de VDC voor de bouw van de watertoren denken we dit ook via een soortgelijke constructie te kunnen realiseren. Hiervoor hebben we naar verwachting €25.000,- nodig.
 
-# Doneren 
+## Doneren 
 
 Met de blik op 2025, willen we u vragen om te overwegen om een jaarlijks herhalende donatie aan Stichting Bonfari te overwegen. Door een regelmatige bijdrage te leveren, kunt u ons helpen om onze langetermijnplannen te verwezenlijken en continuïteit te bieden. Uw voortdurende steun zal ons in staat stellen om onze impact verder uit te breiden en nog meer mensen te helpen.
 

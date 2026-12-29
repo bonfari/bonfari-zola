@@ -42,6 +42,7 @@ collections:
                 fields:
                     [
                         { label: "author", name: "author", widget: "string", default: "Stichting Bonfari", required: True},
+                        { label: "Omslagfoto (naam in Cloudinary)", name: "image", widget: "string", required: False},
                         { label: "project", name: "project", widget: "relation", collection: "projecten", searchFields: ["title"], valueField: "title", required: false},
 
                     ],
@@ -55,6 +56,7 @@ collections:
       slug: "{{year}}-{{month}}-{{day}}-{{slug}}" # Filename template, e.g., YYYY-MM-DD-title.md
       fields: # The fields for each document, usually in front matter
           - { label: "Title", name: "title", widget: "string" }
+          - { label: "Korte omschrijving (ook voor delen)", name: "description", widget: "string", required: false }
           - { label: "Publish Date", name: "date", widget: "date" }
           - { label: "Draft", name: "draft", widget: "boolean", default: true}
           - {
@@ -63,10 +65,29 @@ collections:
                 widget: "object",
                 fields:
                     [
-                        { label: "col", name: "col", widget: "hidden", valueType: "int", default: 4},
                         { label: "author", name: "author", widget: "string", default: "Stichting Bonfari", required: True},
                         { label: "image", name: "image", widget: "string", default: "sun", required: True},
+                        { label: "Eigen deelplaatje (leeg = automatisch)", name: "share_image", widget: "string", required: false},
+                        { label: "Andere foto bovenaan de pagina", name: "header_image", widget: "string", required: false},
                         { label: "afgerond", name: "afgerond", widget: "boolean", default: false},
+                        { label: "Omschrijving bij overboeking", name: "reference", widget: "string", required: false},
+                        { label: "Bericht bij delen", name: "share_text", widget: "text", required: false},
+                        { label: "In het kort", name: "facts", widget: "list", required: false, fields: [
+                            { label: "Label", name: "label", widget: "string" },
+                            { label: "Tekst", name: "value", widget: "string" },
+                        ]},
+                        { label: "Fasen", name: "phases", widget: "list", required: false, fields: [
+                            { label: "Titel", name: "title", widget: "string" },
+                            { label: "Tekst", name: "text", widget: "text" },
+                            { label: "Hier zamelen we nu voor in", name: "current", widget: "boolean", default: false, required: false },
+                        ]},
+                        { label: "Begroting", name: "budget", widget: "list", required: false, fields: [
+                            { label: "Onderdeel", name: "item", widget: "string" },
+                            { label: "Uitleg", name: "text", widget: "text", required: false },
+                            { label: "Status", name: "status", widget: "select", options: ["offerte volgt", "offerte gevraagd", "begroot", "uitgegeven"] },
+                            { label: "Bedrag in hele euro's (leeg = volgt)", name: "amount", widget: "number", valueType: "int", required: false },
+                        ]},
+                        { label: "Toelichting begroting", name: "budget_note", widget: "string", required: false},
                     ],
             }
           - { label: "Body", name: "body", widget: "markdown" }

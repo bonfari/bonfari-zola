@@ -1,13 +1,31 @@
 +++
 title = "Sponsoring leerlingen"
+description = "Voor € 12,50 per maand kan een kind uit Tintinto naar school, met schoolspullen en een warme maaltijd per schooldag."
 date = 2022-09-19T15:26:20.841Z
 draft = false
 
 [extra]
+share_text = "Voor € 12,50 per maand gaat een kind in Tintinto, Gambia naar school, met schoolspullen en een warme maaltijd. Help je mee?"
 col = "col-xs-12 col-sm-4"
 author = "Stichting Bonfari"
-image = "schoolkraam"
+image = "blog/2024_12_schoolsponsoring.png"
 afgerond = false
+
+[[extra.facts]]
+label = "Waar"
+value = "Tintinto, Gambia"
+
+[[extra.facts]]
+label = "Wat"
+value = "Schoolspullen en een dagelijkse maaltijd"
+
+[[extra.facts]]
+label = "Samen met"
+value = "Directeur van de school"
+
+[[extra.facts]]
+label = "Stand van zaken"
+value = "Loopt, sponsors welkom"
 +++
 Zoals we eerder al schreven, was het tijdens de Coronapandemie lastig om projecten uit te voeren in Gambia. Vlak voordat reizen naar Gambia lastig werd hebben Hanneke van den Brink en Susan van der Ploeg echter al contact gehad met Memba Kinteh het hoofd van de school in Tintinto, waarbij een idee voor een project werd besproken. Memba gaf aan dat er een groep kinderen, met veel potentie, buiten het onderwijs dreigde te vallen. Hij vroeg of wij vanuit Bonfari de mogelijkheid zagen om een fonds op te zetten, om deze kinderen te sponsoren. Onderstaand geven Hanneke en Susan een korte introductie van het project. De komende maanden zullen Hanneke en Susan updates geven over dit project.
 

@@ -1,0 +1,110 @@
+{% component cloudinary(path: string, width: string = "", class: string = "", opts: string = "", alt: string = "") -%}
+<img {% if class %}class="{{ class }}" {% endif %}src="https://res.cloudinary.com/bonfari/image/upload/c_fill,f_auto,q_auto{% if width %},w_{{ width }}{% endif %}{% if opts %},{{ opts }}{% endif %}/v1594394902/{{ path }}" alt="{{ alt }}" loading="lazy">
+{%- endcomponent cloudinary %}
+
+{% component person(name: string, photo: string) -%}
+<figure class="person">{{ <cloudinary path={photo} width="300" opts="ar_1:1" class="rounded-circle" /> }}<figcaption>{{ name }}</figcaption></figure>
+{%- endcomponent person %}
+
+{% component post_item(post) %}
+{% set images = post.content | split(pat='<img') %}
+<a class="project-card" href="{{ post.permalink }}">
+  <div class="project-card-photo">
+    {% if post.extra.image %}<img src="{{ <photo_url path={post.extra.image} opts="c_fill,g_auto,f_auto,q_auto,w_600,ar_3:2" /> }}" alt="">{% elif images | length > 1 %}{% set source = images[1] | split(pat='src="') %}{% set source = source[1] | split(pat='"') %}<img src="{{ source[0] | regex_replace(pattern="/upload/.*?(v[0-9]+/)", rep="/upload/c_fill,g_auto,f_auto,q_auto,w_600,ar_3:2/$1") | safe }}" alt="">{% else %}<img src="https://res.cloudinary.com/bonfari/image/upload/c_fill,f_auto,q_auto,w_600,ar_3:2/v1594670934/header-bg.jpg" alt="">{% endif %}
+  </div>
+  <div class="project-card-text">
+    <p class="post-meta">{{ post.date | date(format="d MMMM y", locale="nl") }}</p>
+    <h2>{{ post.title }}</h2>
+    {% set words = (post.description or post.summary or post.content) | striptags | trim | split(pat=" ") %}
+    <p>{{ words[:20] | join(sep=" ") | safe }}{% if words | length > 20 %}&hellip;{% endif %}</p>
+  </div>
+</a>
+{% endcomponent post_item %}
+
+{% component photo_url(path: string, opts: string) -%}
+{% if path is starting_with(pat="/") %}{{ get_url(path=path) }}{% else %}https://res.cloudinary.com/bonfari/image/upload/{{ opts }}/v1594394902/{{ path }}{% endif %}
+{%- endcomponent photo_url %}
+
+{% component byline(post) %}
+<p class="post-meta">
+  Door {{ post.extra.author or "Stichting Bonfari" }}{% if post.date %} op {{ post.date | date(format="d MMMM y", locale="nl") }}{% endif %}
+  {% for tag in post.taxonomies?.tags or [] %}<a class="tag" href="{{ get_taxonomy_url(kind="tags", term=tag) }}">#{{ tag }}</a> {% endfor %}
+</p>
+{% endcomponent byline %}
+
+{% component project_card(project) %}
+<a class="project-card" href="{{ project.permalink }}">
+  <div class="project-card-photo">
+    {% if project.extra.image %}<img src="{{ <photo_url path={project.extra.image} opts="c_fill,g_auto,f_auto,q_auto,w_600,ar_3:2" /> }}" alt="">{% else %}<span class="photo-pending">Foto volgt</span>{% endif %}
+    <span class="status{% if project.extra.afgerond %} status-done{% endif %}">{{ "Afgerond" if project.extra.afgerond else "Nu steun nodig" }}</span>
+  </div>
+  <div class="project-card-text">
+    <h3>{{ project.title }}</h3>
+    <p>{{ project.description or project.content | striptags | truncate(length=110) | safe }}</p>
+  </div>
+</a>
+{% endcomponent project_card %}
+
+{% component budget(items) %}
+{% set known = [i.amount for i in items if i.amount] %}
+<table class="budget">
+  <thead><tr><th scope="col">Onderdeel</th><th scope="col">Status</th>{% if known %}<th scope="col" class="amount">Bedrag</th>{% endif %}</tr></thead>
+  <tbody>
+    {% for i in items %}
+    <tr><td>{{ i.item }}{% if i.text %}<span class="budget-text">{{ i.text }}</span>{% endif %}</td><td class="text-nowrap">{{ i.status }}</td>{% if known %}<td class="amount">{% if i.amount %}&euro;&nbsp;{{ i.amount | num_format(locale="nl") }}{% else %}volgt{% endif %}</td>{% endif %}</tr>
+    {% endfor %}
+  </tbody>
+  {% if known %}<tfoot><tr><th scope="row" colspan="2">Totaal</th><td class="amount">
+    {% if known | length == items | length %}{% set_global total = 0 %}{% for a in known %}{% set_global total = total + a %}{% endfor %}&euro;&nbsp;{{ total | num_format(locale="nl") }}{% else %}volgt na offertes{% endif %}
+  </td></tr></tfoot>{% endif %}
+</table>
+{% endcomponent budget %}
+
+{% component donate_box(reference: string) %}
+<div class="donate-box" id="doneren">
+  <h2>Doneer</h2>
+  <dl>
+    <dt>IBAN</dt><dd><strong>NL74 RBRB 0939 7752 47</strong> <button type="button" class="copy" data-copy="NL74RBRB0939775247">Kopieer<span class="sr-only"> IBAN</span></button></dd>
+    <dt>Ten name van</dt><dd>Stichting Bonfari</dd>
+    <dt>Omschrijving</dt><dd>{{ reference }} <button type="button" class="copy" data-copy="{{ reference }}">Kopieer<span class="sr-only"> omschrijving</span></button></dd>
+  </dl>
+  <p class="small">Stichting Bonfari is een ANBI (RSIN 856359828). Je gift kan aftrekbaar zijn. <a href="{{ get_url(path="/doneren/") }}">Lees hoe dat werkt</a>.</p>
+</div>
+{% endcomponent donate_box %}
+
+{% component share_card(title: string, image: string) -%}
+{% if image is starting_with(pat="/") %}{{ get_url(path=image) }}{% else %}https://res.cloudinary.com/bonfari/image/upload/c_fill,g_auto,w_600,h_630/c_pad,g_east,w_1200,h_630,b_rgb:f05f40/co_white,c_fit,w_500,l_text:Open%20Sans_56_bold:{{ title | urlencode_strict | replace(from="%2C", to="%252C") | replace(from="%2F", to="%252F") }},g_west,x_50,y_-20/co_white,l_text:Open%20Sans_30:Stichting%20Bonfari,g_south_west,x_50,y_50/f_jpg,q_auto/v1594394902/{{ image }}{% endif %}
+{%- endcomponent share_card %}
+
+{% component share(url: string, title: string, message: string, image: string) %}
+<section class="share" id="delen">
+  <h2>Deel het verder</h2>
+  <div class="share-preview">
+    <img src="{{ image }}" alt="Voorbeeld van het plaatje bij je bericht" width="1200" height="630" loading="lazy">
+    <p>&ldquo;{{ message }}&rdquo;</p>
+  </div>
+  <div class="share-buttons">
+    <a href="https://wa.me/?text={{ (message ~ " " ~ url) | urlencode_strict }}" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+    <a href="https://www.facebook.com/sharer/sharer.php?u={{ url | urlencode_strict }}" data-copy="{{ message }}" target="_blank" rel="noopener"><i class="fab fa-facebook" aria-hidden="true"></i> Facebook</a>
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ url | urlencode_strict }}" data-copy="{{ message }}" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+    <a href="https://x.com/intent/post?text={{ message | urlencode_strict }}&amp;url={{ url | urlencode_strict }}" target="_blank" rel="noopener"><i class="fab fa-twitter" aria-hidden="true"></i> X</a>
+    <a href="https://bsky.app/intent/compose?text={{ (message ~ " " ~ url) | urlencode_strict }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/></svg> Bluesky</a>
+    <a href="https://www.instagram.com/" data-copy="{{ message }} {{ url }}" data-phone-share target="_blank" rel="noopener"><i class="fab fa-instagram" aria-hidden="true"></i> Instagram</a>
+    <button type="button" data-copy="{{ message }} {{ url }}" data-phone-share><i class="fas fa-comment" aria-hidden="true"></i> Signal</button>
+    <a href="mailto:?subject={{ title | urlencode_strict }}&amp;body={{ (message ~ "\n\n" ~ url) | urlencode_strict }}"><i class="fas fa-envelope" aria-hidden="true"></i> E-mail</a>
+    <button type="button" data-copy="{{ message }} {{ url }}"><i class="fas fa-link" aria-hidden="true"></i> Kopieer bericht</button>
+    <button type="button" data-share-title="{{ title }}" data-share-text="{{ message }}" data-share-url="{{ url }}" hidden><i class="fas fa-share-alt" aria-hidden="true"></i> Meer</button>
+  </div>
+  <p class="small">Bij Facebook, LinkedIn, Instagram en Signal kunnen we de tekst niet vooraf invullen. We kopi&euml;ren het bericht voor je, dan hoef je het alleen nog te plakken. Op je telefoon kies je Instagram of Signal in het deelmenu. Voor een Instagrambericht kun je <a href="{{ image }}" target="_blank" rel="noopener">dit plaatje</a> bewaren.</p>
+</section>
+{% endcomponent share %}
+
+{% component share_page(page) %}
+{% set title = page.title or "Stichting Bonfari" %}
+{% if page.extra.share_text %}{% set message = page.extra.share_text %}
+{% elif page.extra.afgerond %}{% set message = "Kijk wat er met hulp van Stichting Bonfari is gelukt in Gambia: " ~ title ~ "." %}
+{% elif page.extra.donate %}{% set message = "Ik steun Stichting Bonfari, een kleine stichting met projecten in Gambia. Doe je mee?" %}
+{% else %}{% set message = title ~ ". Een bericht van Stichting Bonfari, een kleine stichting met projecten in Gambia." %}{% endif %}
+{% set image = <share_card title={title} image={page.extra.share_image or page.extra.image or "header-bg.jpg"} /> %}
+{{ <share url={page.permalink} title={title} message={message} image={image} /> }}
+{% endcomponent share_page %}

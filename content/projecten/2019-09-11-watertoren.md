@@ -1,5 +1,6 @@
 +++
 title = "Watertoren"
+description = "Een watertoren met zonnepanelen en een waterleidingnetwerk voor het dorp Tintinto."
 date = 2022-04-14T18:38:25.831Z
 draft = false
 
@@ -7,7 +8,44 @@ draft = false
 col = "col-xs-12 col-sm-4"
 author = "Stichting Bonfari"
 image = "Watertoren_af"
-afgerond = false
+afgerond = true
+budget_note = "Bron: onze openbare realisaties. Afgerond op hele euro's. De uitbreiding van 2024-2025 staat hier nog niet bij."
+
+[[extra.facts]]
+label = "Waar"
+value = "Tintinto, Gambia"
+
+[[extra.facts]]
+label = "Wat"
+value = "Watertoren, zonnepanelen en leidingen"
+
+[[extra.facts]]
+label = "Samen met"
+value = "Dorpscomité van Tintinto"
+
+[[extra.facts]]
+label = "Stand van zaken"
+value = "Afgerond in 2023, daarna uitbreiding"
+
+[[extra.budget]]
+item = "Bouw van de watertoren"
+status = "uitgegeven"
+amount = 3852
+
+[[extra.budget]]
+item = "Elektrische installatie"
+status = "uitgegeven"
+amount = 5167
+
+[[extra.budget]]
+item = "Waterleidingen"
+status = "uitgegeven"
+amount = 7415
+
+[[extra.budget]]
+item = "Uitbreiding, fase 2"
+status = "uitgegeven"
+amount = 4590
 +++
 Schoon drinkwater en primaire medische zorg zijn primaire levensbehoeften. In Gambia zijn beide niet vanzelfsprekend. Met het Village Development Committee (VDC) van Tintinto is een plan gemaakt om een watertoren en een medische post in Tintinto te bouwen. Hierbij zal eerst de watertoren moeten worden gebouwd, omdat schoon stromend water nodig is voor de medische post.
 
