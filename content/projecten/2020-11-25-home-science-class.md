@@ -32,7 +32,7 @@ Op de school is voldoende kennis om de lessen aan te kunnen bieden. Echter kan d
 
 Begin 2018 zal iemand namens Bonfari het Marktkraam project zal gaan uitvoeren. Het Home Science Project kan veel impact hebben en is niet erg arbeidsintensief. Daarom willen wij dit project parallel aan dit project willen laten uitvoeren. 
 
-**De Bonfari aanpak**
+### De Bonfari aanpak
 
 Wij hebben zelf lokaal met de betrokken partijen gesproken. Zo is er overleg geweest met directeur van de school Mbemba Kinteh en hoofd van de schoolraad Omar Sowe. 
 
@@ -40,7 +40,7 @@ Het bijdragen aan een nieuw praktijkgericht vak op school, zal veel kinderen bet
 
 Wij hebben onderzoek gedaan naar de kosten voor degelijke werktuigen voor de school. Voor het begrote bedrag kunnen voldoende spullen worden gehaald om de grote klassen in hun geheel les te geven. Deze begroting en de uiteindelijke realisatie zullen wederom worden gepubliceerd op de website. 
 
-**Onze werkwijze**
+### Onze werkwijze
 
 We zoeken een ondernemende vrijwilliger die gedreven is om gedurende 6-8 weken in Gambia de marktplaats te realiseren. Wij achten een periode van 6 weken minimaal, zodat de vrijwilliger de tijd heeft de cultuur en de mensen lokaal te leren kennen.
 

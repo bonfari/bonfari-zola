@@ -14,23 +14,27 @@
 {% block content %}
 {% set news = get_section(path="blog/_index.md") %}
 {% set updates = [b for b in news.pages if b.extra.project == page.title] %}
+{% set parts = page.content | split(pat='<span id="continue-reading"></span>') %}
+{% set untitled = not [h for h in page.toc if h.level == 2] %}
+{% set intro = [h for h in page.toc if h.id in parts[0]] %}
+{% set rest = [h for h in page.toc if h.id not in parts[0]] %}
+{% set budget_title = "Wat het heeft gekost" if page.extra.afgerond else "Dit maakt jouw gift mogelijk" %}
 <div class="container">
   {% if page.extra.facts %}
   <dl class="key-facts">{% for fact in page.extra.facts %}<div><dt>{{ fact.label }}</dt><dd>{{ fact.value }}</dd></div>{% endfor %}</dl>
   {% endif %}
   <div class="row">
     <article class="col-lg-8">
-      {% set parts = page.content | split(pat='<span id="continue-reading"></span>') %}
-      <div class="prose">{{ parts[0] | safe }}</div>
+      <div class="prose">{% if untitled %}<h2 id="over-dit-project">Over dit project</h2>{% endif %}{{ parts[0] | safe }}</div>
       {% if page.extra.budget %}
-      <section class="project-part">
-        <h2>{{ "Wat het heeft gekost" if page.extra.afgerond else "Dit maakt jouw gift mogelijk" }}</h2>
+      <section class="project-part" id="begroting">
+        <h2>{{ budget_title }}</h2>
         {{ <budget items={page.extra.budget} /> }}
         <p class="small">{{ page.extra.budget_note or "" }} <a href="{{ get_url(path="/type/financien/") }}">Zo gaan we met geld om</a>.</p>
       </section>
       {% endif %}
       {% if page.extra.phases %}
-      <section class="project-part">
+      <section class="project-part" id="stappen">
         <h2>Stap voor stap</h2>
         <ol class="phases">
           {% for phase in page.extra.phases %}
@@ -45,7 +49,7 @@
       {% endif %}
       {% if parts | length > 1 %}<div class="prose project-part">{{ parts[1] | safe }}</div>{% endif %}
       {% if updates %}
-      <section class="project-part">
+      <section class="project-part" id="updates">
         <h2>Updates</h2>
         <ul class="updates">
           {% for post in updates %}<li><a href="{{ post.permalink }}">{{ post.title }}</a><span class="post-meta">{{ post.date | date(format="d MMMM y", locale="nl") }}</span></li>{% endfor %}
@@ -59,6 +63,16 @@
         {% if page.extra.afgerond %}
         <div class="donate-box"><h2>Dit project is klaar</h2><p>Dank aan iedereen die meehielp. Er zijn nog projecten die steun nodig hebben.</p><a class="btn btn-primary" href="{{ get_url(path="/projecten/") }}">Bekijk open projecten</a></div>
         {% else %}{{ <donate_box reference={page.extra.reference or page.title} /> }}{% endif %}
+        <nav class="page-nav d-none d-lg-block" aria-label="Op deze pagina">
+          <h2>Op deze pagina</h2>
+          {% if untitled %}<a href="#over-dit-project">Over dit project</a>{% endif %}
+          {% for heading in intro %}<a{% if heading.level > 2 %} class="page-nav-sub"{% endif %} href="#{{ heading.id }}">{{ heading.title }}</a>{% endfor %}
+          {% if page.extra.budget %}<a href="#begroting">{{ budget_title }}</a>{% endif %}
+          {% if page.extra.phases %}<a href="#stappen">Stap voor stap</a>{% endif %}
+          {% for heading in rest %}<a{% if heading.level > 2 %} class="page-nav-sub"{% endif %} href="#{{ heading.id }}">{{ heading.title }}</a>{% endfor %}
+          {% if updates %}<a href="#updates">Updates</a>{% endif %}
+          <a href="#delen">Deel het verder</a>
+        </nav>
       </div>
     </aside>
   </div>
