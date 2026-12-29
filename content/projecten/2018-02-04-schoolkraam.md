@@ -1,5 +1,6 @@
 +++
 title = "Schoolkraam"
+description = "Een stevige marktkraam op het schoolterrein, waar vrouwen uit het dorp lunches verkopen."
 date = 2018-11-08T18:38:25.831Z
 draft = false
 
@@ -8,6 +9,33 @@ col = "col-xs-12 col-sm-4"
 author = "Stichting Bonfari"
 image = "schoolkraam"
 afgerond = true
+budget_note = "Bron: onze openbare realisaties. Afgerond op hele euro's."
+
+[[extra.facts]]
+label = "Waar"
+value = "Tintinto, Gambia"
+
+[[extra.facts]]
+label = "Wat"
+value = "Marktkraam op het schoolterrein"
+
+[[extra.facts]]
+label = "Samen met"
+value = "School en lokale aannemers"
+
+[[extra.facts]]
+label = "Stand van zaken"
+value = "Afgerond en in gebruik"
+
+[[extra.budget]]
+item = "Bouw, 2018"
+status = "uitgegeven"
+amount = 1671
+
+[[extra.budget]]
+item = "Aanvullend werk, 2019"
+status = "uitgegeven"
+amount = 53
 +++
 **Verkoop van lunches aan schoolkinderen mogelijk maken**
 

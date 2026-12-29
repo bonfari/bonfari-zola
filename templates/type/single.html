@@ -1,18 +1,30 @@
 {% extends "blog.html" %}
 
-{% block title %}{{ config.title }} - Articles in the {{ term.name }} type{% endblock %}
+{% block title %}{{ "Financiën" if term.slug == "financien" else "Alle berichten" }}{% if paginator.current_index > 1 %}, pagina {{ paginator.current_index }}{% endif %} - {{ config.title }}{% endblock title %}
+{% block heading %}{{ "Financiën" if term.slug == "financien" else term.name }}{% endblock heading %}
 
-{% block headertitle %}
-<h1 class="page-heading text-uppercase">{{ term.name }}</h1>
-{% endblock %}
+{% block lead %}{{ "Zo gaan we met geld om: van begroting tot openbare boekhouding en realisatie per project." if term.slug == "financien" else "Berichten van Stichting Bonfari." }}{% endblock lead %}
 
-{% block contentheader %}
-<div class="col-xs-12 col-md-6">
-    <h2>Overzicht boekhouding</h2>
-    <iframe width="450" height="500" frameborder="0" src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRNJnb0snad26VaEvSt1YyWHgZBOkByJu7cfVGyWeJJZQdXm9alNt-5dGMBrsYecZhFrgINj_Rf0zUu/pubhtml?widget=true&amp;headers=false"></iframe>
-</div>
-<div class="col-xs-12 col-md-6">
-    <h2>Realisaties projecten</h2>
-    <iframe width="600" height="500" frameborder="0" src="https://docs.google.com/spreadsheets/d/e/2PACX-1vQbXbmQIFtWIVUlLa_vWy077iFLzNjpP3I6R_jUqjxY7wMIDrISVkCIPzhA13I_VUuXmDj4dFZpH_E6/pubhtml?widget=true&amp;headers=false"></iframe>
-</div>
-{% endblock %}
+{% block share_meta %}
+<meta name="description" content="{{ "Zo gaan we met geld om: van begroting tot openbare boekhouding en realisatie per project." if term.slug == "financien" else "Berichten van Stichting Bonfari." }}">
+<meta property="og:title" content="{{ "Financiën" if term.slug == "financien" else term.name }} - {{ config.title }}">
+<meta property="og:description" content="{{ "Zo gaan we met geld om: van begroting tot openbare boekhouding en realisatie per project." if term.slug == "financien" else "Berichten van Stichting Bonfari." }}">
+<meta property="og:image" content="https://res.cloudinary.com/bonfari/image/upload/c_fill,w_1200,h_630,f_jpg,q_auto/v1594670934/header-bg.jpg">
+{% endblock share_meta %}
+
+{% block before_posts %}
+{% if term.slug == "financien" %}
+<section class="page-section pt-0">
+  <h2>Van plan tot resultaat</h2>
+  <ol class="steps">
+    <li><h3>Het dorp kiest</h3><p>Het dorpscomité (VDC) bepaalt met bewoners wat het dorp nodig heeft.</p></li>
+    <li><h3>Lokale offertes</h3><p>We vragen prijzen op bij lokale leveranciers en vakmensen.</p></li>
+    <li><h3>Het bestuur toetst</h3><p>We leggen plan en begroting naast onze pijlers en besluiten of we inzamelen.</p></li>
+    <li><h3>Uitvoering ter plaatse</h3><p>Lokale partners voeren het werk uit en zien toe op het onderhoud.</p></li>
+    <li><h3>Resultaat openbaar</h3><p>De uitgaven per project en de jaarcijfers staan hieronder.</p></li>
+  </ol>
+</section>
+<section class="sheet"><h2>Overzicht boekhouding</h2><iframe title="Overzicht boekhouding" loading="lazy" src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRNJnb0snad26VaEvSt1YyWHgZBOkByJu7cfVGyWeJJZQdXm9alNt-5dGMBrsYecZhFrgINj_Rf0zUu/pubhtml?widget=true&amp;headers=false"></iframe></section>
+<section class="sheet"><h2>Realisaties projecten</h2><iframe title="Realisaties projecten" loading="lazy" src="https://docs.google.com/spreadsheets/d/e/2PACX-1vQbXbmQIFtWIVUlLa_vWy077iFLzNjpP3I6R_jUqjxY7wMIDrISVkCIPzhA13I_VUuXmDj4dFZpH_E6/pubhtml?widget=true&amp;headers=false"></iframe></section>
+{% endif %}
+{% endblock before_posts %}

@@ -16,7 +16,7 @@ Het gaat erg goed met Fatima en Haddy, ze zijn leergierig en halen zeer goede re
 
 We hebben hen gevraagd te vertellen over hun studie en lopende projecten. Naast de verhalen van Fatima en Haddy, is er een update van Karin van Unen. Zij heeft, samen met Marion Arons, nauw contact onderhouden met de vrouwen gedurende de afgelopen periode.<!-- more -->
 
-# Haddy – Inhoud van de studie
+## Haddy – Inhoud van de studie
 
 Hi everybody, my school is located in the Bansang Central River Region. We have three different batches of students. The class which Fatima and me are currently in is the March 2019 class, the middle most senior class.
 
@@ -49,7 +49,7 @@ Here we went into the communities to find out what the problems are of that comm
 8. MODULE EIGHT: is called the management module. We will be taught on how to manage a facility if we are posted.
    After this last module, which we will start in January 2022, we will do our final year exams and we are done. 
 
-# Fatima – Huidige bezigheden
+## Fatima – Huidige bezigheden
 
 <table>
 
@@ -83,7 +83,7 @@ We had 1 month here, so Thursday we will be going back to Bansang, then Friday w
 
 <td>
 
-# Update Susan van der Ploeg
+## Update Susan van der Ploeg
 
 Zowel Haddy als Fatima willen graag hierna hun opleiding vervolgen. Beide denken ze aan de opleiding tot verloskundige. Ze zouden hiervoor allebei graag weer sponsoring ontvangen.
 
@@ -101,7 +101,7 @@ Ik heb afgesproken dat we (Hanneke van de Brink en ik) als ik weer in Gambia ben
 
 </table>
 
-# Update Karin van Unen
+## Update Karin van Unen
 
 <table>
 

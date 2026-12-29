@@ -1,33 +1,36 @@
 # The URL the site will be built for
 base_url = "https://bonfari.net"
-generate_rss = true
+default_language = "nl"
+generate_feeds = true
+feed_filenames = ["rss.xml"]
 compile_sass = true
 
 title = "Stichting Bonfari"
 description = "Value-based volunteering"
-highlight_code = true
+
+exclude_paginated_pages_in_sitemap = "all"
 
 taxonomies = [
-    {name = "tags", rss = false, paginate_by=6},
-    {name = "type", rss = false, paginate_by=6},
+    {name = "tags", feed = false, paginate_by=6},
+    {name = "type", feed = false, paginate_by=6},
 ]
 
 [extra]
 year = "2020"
 author = "Bonfari"
 clean_blog_menu = [
-    {url = "$BASE_URL/vrijwilligers", name = "Vrijwilligers"},
-    {url = "$BASE_URL/doelvisie", name = "Doel & Visie"},
-    {url = "$BASE_URL/projecten", name = "Projecten"},
-    {url = "$BASE_URL/type/financien", name = "Financien"},
-    {url = "$BASE_URL/over", name = "Over"},
-    {url = "$BASE_URL/blog", name = "Blog"},
+    {url = "/vrijwilligers/", name = "Vrijwilligers"},
+    {url = "/doelvisie/", name = "Doel & Visie"},
+    {url = "/projecten/", name = "Projecten"},
+    {url = "/type/financien/", name = "Financiën"},
+    {url = "/over/", name = "Over"},
+    {url = "/blog/", name = "Blog"},
 ]
 
 clean_blog_social = [
-    {url = "https://www.linkedin.com/company/stichting-bonfari/", icon="fab fa-linkedin"},
-    {url = "https://twitter.com/St_Bonfari", icon="fab fa-twitter"},
-    {url = "https://www.facebook.com/StichtingBonfari/", icon="fab fa-facebook"},
-    {url = "https://www.instagram.com/st.bonfari/?hl=en", icon="fab fa-instagram"},
-    {url = "$BASE_URL/rss.xml", icon="fas fa-rss"}
+    {url = "https://www.linkedin.com/company/stichting-bonfari/", icon="fab fa-linkedin", name="LinkedIn"},
+    {url = "https://x.com/St_Bonfari", icon="fab fa-twitter", name="X (Twitter)"},
+    {url = "https://www.facebook.com/StichtingBonfari/", icon="fab fa-facebook", name="Facebook"},
+    {url = "https://www.instagram.com/st.bonfari/?hl=en", icon="fab fa-instagram", name="Instagram"},
+    {url = "$BASE_URL/rss.xml", icon="fas fa-rss", name="RSS"}
 ]

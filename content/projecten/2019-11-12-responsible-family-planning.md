@@ -1,5 +1,6 @@
 +++
 title = "Responsible family planning"
+description = "Voorlichting over gezondheid en gezinsplanning, met en voor vrouwen in en rond Tintinto."
 date = 2019-09-01T18:04:30.170Z
 draft = false
 
@@ -8,6 +9,43 @@ col = "col-xs-12 col-sm-4"
 author = "Stichting Bonfari"
 image = "rfp"
 afgerond = true
+budget_note = "Bron: onze openbare realisaties. Afgerond op hele euro's."
+
+[[extra.facts]]
+label = "Waar"
+value = "Tintinto en omgeving, Gambia"
+
+[[extra.facts]]
+label = "Wat"
+value = "Voorlichting en twee opleidingen"
+
+[[extra.facts]]
+label = "Samen met"
+value = "School en gemeenschap"
+
+[[extra.facts]]
+label = "Stand van zaken"
+value = "Afgerond"
+
+[[extra.budget]]
+item = "Opleidingsgeld"
+status = "uitgegeven"
+amount = 905
+
+[[extra.budget]]
+item = "Kleding, schoenen en rugzak"
+status = "uitgegeven"
+amount = 97
+
+[[extra.budget]]
+item = "Reiskosten"
+status = "uitgegeven"
+amount = 51
+
+[[extra.budget]]
+item = "Eerste partij doekjes"
+status = "uitgegeven"
+amount = 18
 +++
 <p class="text-justify" style="white-space: pre-wrap">Susan van der Ploeg heeft dit project opgezet. Zij werkt hierin samen met Bonfari. In het onderstaande stuk legt zij uit wat zij binnen dit project doet en wat de doelen van het project zijn.</p>
 

@@ -1,13 +1,32 @@
 +++
 title = "Computer and IT Literacy"
+description = "Een printer en laptops voor de school in Tintinto, waar nu ook computerles wordt gegeven."
 date = 2024-12-13T10:17:58.433Z
 draft = false
 
 [extra]
 col = 4
 author = "Stichting Bonfari"
-image = "bibliotheek"
+image = "/img/computerles.jpg"
+header_image = "header-bg.jpg"
+share_image = "/img/computerles-delen.jpg"
 afgerond = true
+
+[[extra.facts]]
+label = "Waar"
+value = "School in Tintinto, Gambia"
+
+[[extra.facts]]
+label = "Wat"
+value = "Printer en laptops"
+
+[[extra.facts]]
+label = "Samen met"
+value = "Datalane en Louwers IP&Tech Advocaten"
+
+[[extra.facts]]
+label = "Stand van zaken"
+value = "Afgerond"
 +++
 Vanuit Bonfari hebben we in combinatie met donateurs zoals [Datalane](https://www.datalane.com/) en [Louwers IP&Tech Advocaten](https://louwersadvocaten.nl/) de afgelopen jaren bijgedragen aan de basis IT behoeften voor de Sotokoi Tintinto Basic Cycle School. Dit hebben we gedaan om zowel de tientallen leraren als de duizenden leerlingen te ondersteunen op het gebied van IT.
 

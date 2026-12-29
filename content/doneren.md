@@ -1,11 +1,13 @@
 +++
 title = "Doneren"
+description = "Steun Stichting Bonfari. We zijn een ANBI, het bestuur is onbetaald en onze boekhouding is openbaar."
 weight = 1
 [extra]
 col=6
+donate=true
 +++
 Wilt u ons helpen onze [doelen](@/doelvisie/_index.md) te bereiken? U kunt ons helpen door een donatie over te maken naar:\
-**NL74 RBRB 0939 7752 47 t.n.v. Stichting Bonfari**\
+**NL74 RBRB 0939 7752 47 t.n.v. Stichting Bonfari**
 
 Bent u benieuwd wat er gebeurt met uw bijdrage? Neem een kijkje in onze 100% transparante [financiën](/type/financien). Uw bijdrage wordt niet ingezet als "beloning" voor bestuurders of vrijwilligers, er worden geen borrels of etentjes van betaald.
 
@@ -16,4 +18,4 @@ Bent u benieuwd wat er gebeurt met uw bijdrage? Neem een kijkje in onze 100% tra
 <script src="https://form.jotformeu.com/static/feedback2.js" type="text/javascript"></script>
 <script type="text/javascript"> var JFL_91356194644362 = new JotformFeedback({ formId: '91356194644362', base: 'https://form.jotformeu.com/', windowTitle: 'Bonfari ANBI formulier', background: '#FFA500', fontColor: '#FFFFFF', type: 'false', height: 700, width: 900, openOnLoad: false }); </script>
 
-**Verdere vragen?** Wij snappen dat donaties soms lastig kunnen zijn. Stuur vooral een mail <a href="mailto:info@bonfari.nl">mail</a> als u vragen heeft.
+**Verdere vragen?** Wij snappen dat donaties soms lastig kunnen zijn. Stuur vooral een <a href="mailto:info@bonfari.nl">mail</a> als u vragen heeft.

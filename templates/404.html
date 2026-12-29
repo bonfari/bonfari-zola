@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Pagina niet gevonden - {{ config.title }}{% endblock title %}
+{% block heading %}Pagina niet gevonden{% endblock heading %}
+
+{% block share_meta %}<meta name="robots" content="noindex">{% endblock share_meta %}
+
+{% block content %}
+<div class="container narrow text-center">
+  <p>Deze pagina bestaat niet of is verplaatst.</p>
+  <a class="btn btn-primary" href="{{ get_url(path="/") }}">Naar de homepage</a>
+  <a class="btn btn-secondary" href="{{ get_url(path="/projecten/") }}">Bekijk de projecten</a>
+</div>
+{% endblock content %}

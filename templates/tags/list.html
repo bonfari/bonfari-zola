@@ -1,18 +1,10 @@
-{% extends "index.html" %}
+{% extends "base.html" %}
 
-{% block title %}{{ config.title }} - Tags{% endblock %}
+{% block title %}Onderwerpen - {{ config.title }}{% endblock title %}
+{% block heading %}Onderwerpen{% endblock heading %}
 
 {% block content %}
-<div class="container-fluid">
-    <div class="row">
-        <div class="col-xl-8 col-lg-9 col-md-10 col-sm-11 col-xs-12 mx-auto">
-            <ul>
-                <li><a href="/tags">alles</a></li>
-                {% for tag in terms %}
-                <li><a href="{{ tag.permalink }}">{{ tag.name }}</a></li>
-                {% endfor %}
-            </ul>
-        </div>
-    </div>
+<div class="container narrow">
+  {% for term in terms %}<a class="tag" href="{{ term.permalink }}">{{ term.name }}</a> {% endfor %}
 </div>
 {% endblock content %}

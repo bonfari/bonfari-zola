@@ -1,0 +1,283 @@
+// Project cards and campaign pages
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.card-grid-large {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+  h3 {
+    font-size: 1.5rem;
+  }
+}
+
+.project-group > h2 {
+  margin-bottom: 1.5rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  color: $gray-900;
+  &:hover,
+  &:focus {
+    color: $gray-900;
+    text-decoration: none;
+    h2,
+    h3 {
+      color: $primary;
+    }
+    img {
+      transform: scale(1.04);
+    }
+  }
+  &:focus-visible {
+    outline: 3px solid $primary;
+    outline-offset: 4px;
+  }
+  h2,
+  h3 {
+    font-size: 1.25rem;
+  }
+  .post-meta {
+    margin-bottom: 0.25rem;
+  }
+}
+
+.project-card-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  background: $gray-200;
+  img {
+    transition: transform 0.3s ease;
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .photo-pending {
+    display: grid;
+    height: 100%;
+    place-items: center;
+    color: $gray-700;
+  }
+  .status {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+  }
+}
+
+.project-card-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 0.75rem 0;
+}
+
+.status {
+  display: inline-block;
+  padding: 0.25rem 0.625rem;
+  border-radius: 4px;
+  background: $primary;
+  color: $white;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.status-done {
+  background: $white;
+  color: $gray-900;
+}
+
+.project-part {
+  margin-top: 3rem;
+  > h2 {
+    margin-bottom: 1rem;
+  }
+}
+
+.phases {
+  padding: 0;
+  list-style: none;
+  li {
+    padding: 0 0 1.5rem 1.5rem;
+    border-left: 3px solid $gray-300;
+  }
+  .current {
+    border-color: $orange;
+  }
+  .current .phase-label {
+    color: $primary;
+  }
+  h3 {
+    margin: 0.125rem 0 0.5rem;
+    font-size: 1.25rem;
+  }
+  p {
+    margin: 0;
+  }
+}
+
+.phase-label {
+  color: $gray-700;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.budget {
+  width: 100%;
+  margin-bottom: 1rem;
+  th,
+  td {
+    padding: 0.75rem 0.75rem 0.75rem 0;
+    border-bottom: 1px solid $gray-300;
+    vertical-align: top;
+  }
+  tfoot th,
+  tfoot td {
+    border-bottom: 0;
+    font-weight: 800;
+  }
+  .amount {
+    padding-right: 0;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.updates {
+  padding: 0;
+  list-style: none;
+  li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid $gray-300;
+  }
+  .post-meta {
+    display: block;
+  }
+}
+
+.donate-box {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: $gray-100;
+  h2 {
+    font-size: 1.5rem;
+  }
+  dt {
+    color: $gray-700;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+}
+
+.copy {
+  border: 0;
+  background: none;
+  color: $primary;
+  font-size: 0.875rem;
+  text-decoration: underline;
+}
+
+.share {
+  margin-top: 3rem;
+}
+
+.share-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1.25rem;
+  img {
+    width: 100%;
+    aspect-ratio: 1200 / 630;
+  }
+  p {
+    margin: 0;
+    font-style: italic;
+  }
+}
+
+.share-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  a,
+  button {
+    padding: 0.5rem 0.875rem;
+    border: 1px solid $orange;
+    background: $white;
+    color: $gray-900;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    &:hover,
+    &:focus {
+      background: $primary;
+      color: $white;
+      text-decoration: none;
+      i,
+      svg {
+        color: $white;
+      }
+    }
+  }
+  i,
+  svg {
+    color: $orange;
+  }
+  svg {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+    vertical-align: -0.125em;
+  }
+}
+
+.donate-bar {
+  position: sticky;
+  z-index: 10;
+  bottom: 0;
+  padding: 0.75rem;
+  border-top: 1px solid $gray-300;
+  background: $white;
+  .btn {
+    display: block;
+  }
+}
+
+@media (min-width: 992px) {
+  .donate-bar {
+    display: none;
+  }
+  .donate-first .donate-box {
+    margin-top: 0;
+  }
+  .sticky-aside {
+    position: sticky;
+    top: 90px;
+    .donate-box {
+      margin-top: 0;
+    }
+  }
+}
+
+@media (max-width: 991px) {
+  .donate-first {
+    order: -1;
+  }
+}
+
+.budget .budget-text {
+  display: block;
+  color: $gray-700;
+  font-size: 0.9375rem;
+}

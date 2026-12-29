@@ -1,85 +1,52 @@
-// Styling for the masthead
+// Photo header; the image is set inline per page
 header.masthead {
-  // TIP: Background images are set within the HTML using inline CSS!
-  margin-bottom: 50px;
-  background: no-repeat center center;
-  background-color: $gray-600;
-  background-attachment: scroll;
   position: relative;
-  @include background-cover;
+  padding: 7.5rem 0 2rem;
+  background: $gray-600 no-repeat center center;
+  background-size: cover;
+  color: $white;
   .overlay {
     position: absolute;
     top: 0;
     left: 0;
-    height: 100%;
     width: 100%;
+    height: 100%;
     background-color: $gray-900;
-    opacity: 0.5;
+    opacity: 0.7;
   }
-  .page-heading,
-  .post-heading {
-    padding: 120px 0 25px;
+  .container {
+    position: relative;
+  }
+  .page-heading {
+    margin: 0;
     color: $orange;
-    // @media only screen and (min-width: 768px) {
-    //   padding: 120px 0 30px;
-    // }
+    font-size: clamp(1.875rem, 5vw, 3rem);
+    text-align: center;
+    overflow-wrap: break-word;
   }
   .site-heading {
-    padding: 150px 0 20px;
-    color: white;
-  }
-  .page-heading,
-  .site-heading {
+    padding: 2rem 0 3rem;
     text-align: center;
     h1 {
-      font-size: 50px;
-      margin-top: 0;
+      font-size: clamp(2.5rem, 8vw, 5rem);
     }
     .subheading {
-      font-size: 38px;
-      font-weight: 250;
-      line-height: 1.1;
-      display: block;
-      margin: 2px 0 0;
-      @include sans-serif-font;
+      font-size: clamp(1.25rem, 4vw, 2.25rem);
+      font-weight: 300;
+      line-height: 1.2;
     }
-    @media only screen and (min-width: 768px) {
-      h1 {
-        font-size: 80px;
-      }
+    .lead {
+      max-width: 640px;
+      margin: 0 auto 1.5rem;
     }
   }
-  .post-heading {
-    h1 {
-      font-size: 35px;
-    }
-    .meta,
-    .subheading {
-      line-height: 1.1;
-      display: block;
-    }
-    .subheading {
-      font-size: 24px;
-      font-weight: 600;
-      margin: 10px 0 30px;
-      @include sans-serif-font;
-    }
-    .meta {
-      font-size: 20px;
-      font-weight: 300;
-      font-style: italic;
-      @include serif-font;
-      a {
-        color: $white;
-      }
-    }
-    @media only screen and (min-width: 768px) {
-      h1 {
-        font-size: 55px;
-      }
-      .subheading {
-        font-size: 30px;
-      }
-    }
+  .status {
+    margin-bottom: 0.75rem;
+  }
+  .lead {
+    font-weight: 400;
+  }
+  .btn {
+    margin: 0.25rem;
   }
 }

@@ -1,0 +1,67 @@
+{% extends "page.html" %}
+
+{% block header_image %}{% if page.extra.image %}{{ <photo_url path={page.extra.header_image or page.extra.image} opts="c_fill,g_auto,f_auto,q_auto,w_1920,ar_5:2" /> }}{% else %}{{ super() }}{% endif %}{% endblock header_image %}
+
+{% block header_content %}
+<div class="text-center">
+  <span class="status{% if page.extra.afgerond %} status-done{% endif %}">{{ "Afgerond" if page.extra.afgerond else "Nu steun nodig" }}</span>
+  <h1 class="page-heading">{{ page.title }}</h1>
+  {% if page.description %}<p class="page-lead">{{ page.description }}</p>{% endif %}
+  <p class="mb-0 mt-3">{% if not page.extra.afgerond %}<a class="btn btn-primary" href="#doneren">Doneer</a> {% endif %}<a class="btn btn-outline-light" href="#delen">Deel</a></p>
+</div>
+{% endblock header_content %}
+
+{% block content %}
+{% set news = get_section(path="blog/_index.md") %}
+{% set updates = [b for b in news.pages if b.extra.project == page.title] %}
+<div class="container">
+  {% if page.extra.facts %}
+  <dl class="key-facts">{% for fact in page.extra.facts %}<div><dt>{{ fact.label }}</dt><dd>{{ fact.value }}</dd></div>{% endfor %}</dl>
+  {% endif %}
+  <div class="row">
+    <article class="col-lg-8">
+      {% set parts = page.content | split(pat='<span id="continue-reading"></span>') %}
+      <div class="prose">{{ parts[0] | safe }}</div>
+      {% if page.extra.budget %}
+      <section class="project-part">
+        <h2>{{ "Wat het heeft gekost" if page.extra.afgerond else "Dit maakt jouw gift mogelijk" }}</h2>
+        {{ <budget items={page.extra.budget} /> }}
+        <p class="small">{{ page.extra.budget_note or "" }} <a href="{{ get_url(path="/type/financien/") }}">Zo gaan we met geld om</a>.</p>
+      </section>
+      {% endif %}
+      {% if page.extra.phases %}
+      <section class="project-part">
+        <h2>Stap voor stap</h2>
+        <ol class="phases">
+          {% for phase in page.extra.phases %}
+          <li{% if phase.current %} class="current" aria-current="step"{% endif %}>
+            <span class="phase-label">Fase {{ loop.index0 }}{% if phase.current %} &middot; hiervoor zamelen we in{% endif %}</span>
+            <h3>{{ phase.title }}</h3>
+            <p>{{ phase.text }}</p>
+          </li>
+          {% endfor %}
+        </ol>
+      </section>
+      {% endif %}
+      {% if parts | length > 1 %}<div class="prose project-part">{{ parts[1] | safe }}</div>{% endif %}
+      {% if updates %}
+      <section class="project-part">
+        <h2>Updates</h2>
+        <ul class="updates">
+          {% for post in updates %}<li><a href="{{ post.permalink }}">{{ post.title }}</a><span class="post-meta">{{ post.date | date(format="d MMMM y", locale="nl") }}</span></li>{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+      {{ <share_page page={page} /> }}
+    </article>
+    <aside class="col-lg-4">
+      <div class="sticky-aside">
+        {% if page.extra.afgerond %}
+        <div class="donate-box"><h2>Dit project is klaar</h2><p>Dank aan iedereen die meehielp. Er zijn nog projecten die steun nodig hebben.</p><a class="btn btn-primary" href="{{ get_url(path="/projecten/") }}">Bekijk open projecten</a></div>
+        {% else %}{{ <donate_box reference={page.extra.reference or page.title} /> }}{% endif %}
+      </div>
+    </aside>
+  </div>
+</div>
+{% if not page.extra.afgerond %}<div class="donate-bar"><a class="btn btn-primary" href="#doneren">Doneer voor dit project</a></div>{% endif %}
+{% endblock content %}
