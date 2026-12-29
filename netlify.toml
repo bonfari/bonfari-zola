@@ -11,3 +11,11 @@ command = "zola build --drafts --base-url $DEPLOY_PRIME_URL"
 [[redirects]]
 from = "/projecten/page/*"
 to = "/projecten/"
+
+# De knop NL / EN zet het cookie nf_lang. Netlify volgt dat cookie in plaats van de browsertaal.
+[[redirects]]
+from = "/"
+to = "/en/"
+status = 302
+force = true
+conditions = {Language = ["en"]}

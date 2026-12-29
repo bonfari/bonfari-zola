@@ -1,30 +1,30 @@
 {% extends "blog.html" %}
 
-{% block title %}{{ "Financiën" if term.slug == "financien" else "Alle berichten" }}{% if paginator.current_index > 1 %}, pagina {{ paginator.current_index }}{% endif %} - {{ config.title }}{% endblock title %}
-{% block heading %}{{ "Financiën" if term.slug == "financien" else term.name }}{% endblock heading %}
+{% block title %}{{ trans(key="finances", lang=lang) if term.slug == "financien" else trans(key="all_posts", lang=lang) }}{% if paginator.current_index > 1 %}, {{ trans(key="page_n", lang=lang) }} {{ paginator.current_index }}{% endif %} - {{ config.title }}{% endblock title %}
+{% block heading %}{{ trans(key="finances", lang=lang) if term.slug == "financien" else term.name }}{% endblock heading %}
 
-{% block lead %}{{ "Zo gaan we met geld om: van begroting tot openbare boekhouding en realisatie per project." if term.slug == "financien" else "Berichten van Stichting Bonfari." }}{% endblock lead %}
+{% block lead %}{{ trans(key="finances_lead", lang=lang) if term.slug == "financien" else trans(key="posts_by", lang=lang) }}{% endblock lead %}
 
 {% block share_meta %}
-<meta name="description" content="{{ "Zo gaan we met geld om: van begroting tot openbare boekhouding en realisatie per project." if term.slug == "financien" else "Berichten van Stichting Bonfari." }}">
-<meta property="og:title" content="{{ "Financiën" if term.slug == "financien" else term.name }} - {{ config.title }}">
-<meta property="og:description" content="{{ "Zo gaan we met geld om: van begroting tot openbare boekhouding en realisatie per project." if term.slug == "financien" else "Berichten van Stichting Bonfari." }}">
-<meta property="og:image" content="{{ <share_card title={"Financiën" if term.slug == "financien" else term.name} image="header-bg.jpg" /> }}">
+<meta name="description" content="{{ trans(key="finances_lead", lang=lang) if term.slug == "financien" else trans(key="posts_by", lang=lang) }}">
+<meta property="og:title" content="{{ trans(key="finances", lang=lang) if term.slug == "financien" else term.name }} - {{ config.title }}">
+<meta property="og:description" content="{{ trans(key="finances_lead", lang=lang) if term.slug == "financien" else trans(key="posts_by", lang=lang) }}">
+<meta property="og:image" content="{{ <share_card title={trans(key="finances", lang=lang) if term.slug == "financien" else term.name} image="header-bg.jpg" /> }}">
 {% endblock share_meta %}
 
 {% block before_posts %}
 {% if term.slug == "financien" %}
 <section class="page-section pt-0">
-  <h2>Van plan tot resultaat</h2>
+  <h2>{{ trans(key="plan_to_result", lang=lang) }}</h2>
   <ol class="steps">
-    <li><h3>Het dorp kiest</h3><p>Het dorpscomité (VDC) bepaalt met bewoners wat het dorp nodig heeft.</p></li>
-    <li><h3>Lokale offertes</h3><p>We vragen prijzen op bij lokale leveranciers en vakmensen.</p></li>
-    <li><h3>Het bestuur toetst</h3><p>We leggen plan en begroting naast onze pijlers en besluiten of we inzamelen.</p></li>
-    <li><h3>Uitvoering ter plaatse</h3><p>Lokale partners voeren het werk uit en zien toe op het onderhoud.</p></li>
-    <li><h3>Resultaat openbaar</h3><p>De uitgaven per project en de jaarcijfers staan hieronder.</p></li>
+    <li><h3>{{ trans(key="step1", lang=lang) }}</h3><p>{{ trans(key="step1_text", lang=lang) }}</p></li>
+    <li><h3>{{ trans(key="step2", lang=lang) }}</h3><p>{{ trans(key="step2_text", lang=lang) }}</p></li>
+    <li><h3>{{ trans(key="step3", lang=lang) }}</h3><p>{{ trans(key="step3_text", lang=lang) }}</p></li>
+    <li><h3>{{ trans(key="step4", lang=lang) }}</h3><p>{{ trans(key="step4_text", lang=lang) }}</p></li>
+    <li><h3>{{ trans(key="step5", lang=lang) }}</h3><p>{{ trans(key="step5_text", lang=lang) }}</p></li>
   </ol>
 </section>
-<section class="sheet"><h2>Overzicht boekhouding</h2><iframe title="Overzicht boekhouding" loading="lazy" src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRNJnb0snad26VaEvSt1YyWHgZBOkByJu7cfVGyWeJJZQdXm9alNt-5dGMBrsYecZhFrgINj_Rf0zUu/pubhtml?widget=true&amp;headers=false"></iframe></section>
-<section class="sheet"><h2>Realisaties projecten</h2><iframe title="Realisaties projecten" loading="lazy" src="https://docs.google.com/spreadsheets/d/e/2PACX-1vQbXbmQIFtWIVUlLa_vWy077iFLzNjpP3I6R_jUqjxY7wMIDrISVkCIPzhA13I_VUuXmDj4dFZpH_E6/pubhtml?widget=true&amp;headers=false"></iframe></section>
+<section class="sheet"><h2>{{ trans(key="accounts", lang=lang) }}</h2><iframe title="{{ trans(key="accounts", lang=lang) }}" loading="lazy" src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRNJnb0snad26VaEvSt1YyWHgZBOkByJu7cfVGyWeJJZQdXm9alNt-5dGMBrsYecZhFrgINj_Rf0zUu/pubhtml?widget=true&amp;headers=false"></iframe></section>
+<section class="sheet"><h2>{{ trans(key="project_costs", lang=lang) }}</h2><iframe title="{{ trans(key="project_costs", lang=lang) }}" loading="lazy" src="https://docs.google.com/spreadsheets/d/e/2PACX-1vQbXbmQIFtWIVUlLa_vWy077iFLzNjpP3I6R_jUqjxY7wMIDrISVkCIPzhA13I_VUuXmDj4dFZpH_E6/pubhtml?widget=true&amp;headers=false"></iframe></section>
 {% endif %}
 {% endblock before_posts %}

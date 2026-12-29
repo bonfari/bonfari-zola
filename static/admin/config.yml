@@ -13,6 +13,12 @@ media_library:
             quality: auto
             crop: fill
 
+# Nederlands en Engels naast elkaar. "true" vertaal je, "duplicate" neemt het CMS over uit het Nederlands.
+i18n:
+    structure: multiple_files
+    locales: [nl, en]
+    default_locale: nl
+
 collections:
     - name: "blogs" # Used in routes, e.g., /admin/collections/blog
       identifier_field: "{{title}}-{{taxonomies.tags}}"
@@ -22,72 +28,76 @@ collections:
       create: true # Allow users to create new documents in this collection
       slug: "{{year}}-{{month}}-{{day}}-{{slug}}" # Filename template, e.g., YYYY-MM-DD-title.md
       fields: # The fields for each document, usually in front matter
-          - { label: "Title", name: "title", widget: "string" }
-          - { label: "Publish Date", name: "date", widget: "date" }
-          - { label: "Draft", name: "draft",  widget: "boolean", default: true}
+          - { label: "Title", name: "title", i18n: true, widget: "string" }
+          - { label: "Publish Date", name: "date", i18n: duplicate, widget: "date" }
+          - { label: "Draft", name: "draft",  i18n: duplicate, widget: "boolean", default: true}
           - {
                 label: "Taxonomies",
                 name: "taxonomies",
+                i18n: true,
                 widget: "object",
                 fields:
                     [
-                        { label: "type", name: "type", widget: "select", multiple: true, min: 1, max: 3, options: ["Blog", "Financiën"], default: ["Blog"]},
-                        { label: "tags", name: "tags", widget: "list", required: false},
+                        { label: "type", name: "type", i18n: duplicate, widget: "select", multiple: true, min: 1, max: 3, options: ["Blog", "Financiën"], default: ["Blog"]},
+                        { label: "tags", name: "tags", i18n: true, widget: "list", required: false},
                     ],
             }
           - {
                 label: "Extra",
                 name: "extra",
+                i18n: true,
                 widget: "object",
                 fields:
                     [
-                        { label: "author", name: "author", widget: "string", default: "Stichting Bonfari", required: True},
-                        { label: "Omslagfoto (naam in Cloudinary)", name: "image", widget: "string", required: False},
-                        { label: "project", name: "project", widget: "relation", collection: "projecten", searchFields: ["title"], valueField: "title", required: false},
+                        { label: "author", name: "author", i18n: duplicate, widget: "string", default: "Stichting Bonfari", required: True},
+                        { label: "Omslagfoto (naam in Cloudinary)", name: "image", i18n: duplicate, widget: "string", required: False},
+                        { label: "project", name: "project", i18n: duplicate, widget: "relation", collection: "projecten", searchFields: ["title"], valueField: "title", required: false},
 
                     ],
             }
-          - { label: "Body", name: "body", widget: "markdown" }
+          - { label: "Body", name: "body", i18n: true, widget: "markdown" }
     - name: "projecten" # Used in routes, e.g., /admin/collections/blog
       format: "toml-frontmatter"
       label: "projecten" # Used in the UI
       folder: "content/projecten" # The path to the folder where the documents are stored
       create: true # Allow users to create new documents in this collection
+      i18n: true
       slug: "{{year}}-{{month}}-{{day}}-{{slug}}" # Filename template, e.g., YYYY-MM-DD-title.md
       fields: # The fields for each document, usually in front matter
-          - { label: "Title", name: "title", widget: "string" }
-          - { label: "Korte omschrijving (ook voor delen)", name: "description", widget: "string", required: false }
-          - { label: "Publish Date", name: "date", widget: "date" }
-          - { label: "Draft", name: "draft", widget: "boolean", default: true}
+          - { label: "Title", name: "title", i18n: true, widget: "string" }
+          - { label: "Korte omschrijving (ook voor delen)", name: "description", i18n: true, widget: "string", required: false }
+          - { label: "Publish Date", name: "date", i18n: duplicate, widget: "date" }
+          - { label: "Draft", name: "draft", i18n: duplicate, widget: "boolean", default: true}
           - {
                 label: "Extra",
                 name: "extra",
+                i18n: true,
                 widget: "object",
                 fields:
                     [
-                        { label: "author", name: "author", widget: "string", default: "Stichting Bonfari", required: True},
-                        { label: "image", name: "image", widget: "string", default: "sun", required: True},
-                        { label: "Eigen deelplaatje (leeg = automatisch)", name: "share_image", widget: "string", required: false},
-                        { label: "Andere foto bovenaan de pagina", name: "header_image", widget: "string", required: false},
-                        { label: "afgerond", name: "afgerond", widget: "boolean", default: false},
-                        { label: "Omschrijving bij overboeking", name: "reference", widget: "string", required: false},
-                        { label: "Bericht bij delen", name: "share_text", widget: "text", required: false},
-                        { label: "In het kort", name: "facts", widget: "list", required: false, fields: [
+                        { label: "author", name: "author", i18n: duplicate, widget: "string", default: "Stichting Bonfari", required: True},
+                        { label: "image", name: "image", i18n: duplicate, widget: "string", default: "sun", required: True},
+                        { label: "Eigen deelplaatje (leeg = automatisch)", name: "share_image", i18n: duplicate, widget: "string", required: false},
+                        { label: "Andere foto bovenaan de pagina", name: "header_image", i18n: duplicate, widget: "string", required: false},
+                        { label: "afgerond", name: "afgerond", i18n: duplicate, widget: "boolean", default: false},
+                        { label: "Omschrijving bij overboeking", name: "reference", i18n: duplicate, widget: "string", required: false},
+                        { label: "Bericht bij delen", name: "share_text", i18n: true, widget: "text", required: false},
+                        { label: "In het kort", name: "facts", i18n: true, widget: "list", required: false, fields: [
                             { label: "Label", name: "label", widget: "string" },
                             { label: "Tekst", name: "value", widget: "string" },
                         ]},
-                        { label: "Fasen", name: "phases", widget: "list", required: false, fields: [
+                        { label: "Fasen", name: "phases", i18n: true, widget: "list", required: false, fields: [
                             { label: "Titel", name: "title", widget: "string" },
                             { label: "Tekst", name: "text", widget: "text" },
                             { label: "Hier zamelen we nu voor in", name: "current", widget: "boolean", default: false, required: false },
                         ]},
-                        { label: "Begroting", name: "budget", widget: "list", required: false, fields: [
+                        { label: "Begroting", name: "budget", i18n: true, widget: "list", required: false, fields: [
                             { label: "Onderdeel", name: "item", widget: "string" },
                             { label: "Uitleg", name: "text", widget: "text", required: false },
                             { label: "Status", name: "status", widget: "select", options: ["offerte volgt", "offerte gevraagd", "begroot", "uitgegeven"] },
                             { label: "Bedrag in hele euro's (leeg = volgt)", name: "amount", widget: "number", valueType: "int", required: false },
                         ]},
-                        { label: "Toelichting begroting", name: "budget_note", widget: "string", required: false},
+                        { label: "Toelichting begroting", name: "budget_note", i18n: true, widget: "string", required: false},
                     ],
             }
-          - { label: "Body", name: "body", widget: "markdown" }
+          - { label: "Body", name: "body", i18n: true, widget: "markdown" }

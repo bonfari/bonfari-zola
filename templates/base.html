@@ -1,21 +1,30 @@
+{% if page is defined %}{% set translations = page.translations %}{% set source = page.relative_path %}{% set draft = page.draft %}
+{% elif section is defined %}{% set translations = section.translations %}{% set source = section.relative_path %}{% set draft = false %}
+{% else %}{% set translations = [] %}{% set source = "" %}{% set draft = true %}{% endif %}
+{% if not draft and translations | length < 2 and source is not starting_with(pat="blog/") %}{{ throw(message="Vertaling ontbreekt / translation missing: " ~ source) }}{% endif %}
+{% if page is defined and not page.title and (source is starting_with(pat="blog/") or source is starting_with(pat="projecten/")) %}{{ throw(message="Titel ontbreekt / title missing: " ~ source) }}{% endif %}
+{% set other = "en" if lang == "nl" else "nl" %}
+{% set_global other_url = get_url(path="/type/financien/" if term is defined and term.slug == "financien" else "/", lang=other, trailing_slash=true) %}
+{% for t in translations %}{% if t.lang == other %}{% set_global other_url = t.permalink %}{% endif %}{% endfor %}
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="{{ lang }}">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}{{ config.title }} | Projecten en vrijwilligerswerk in Gambia{% endblock title %}</title>
+  <title>{% block title %}{{ config.title }} | {{ trans(key="tagline", lang=lang) }}{% endblock title %}</title>
   {% block share_meta %}
-  <meta name="description" content="Stichting Bonfari werkt samen met dorpen in Gambia aan projecten die blijven. Bekijk onze projecten, onze begroting en hoe je kunt helpen.">
+  <meta name="description" content="{{ trans(key="home_description", lang=lang) }}">
   <meta property="og:title" content="{{ config.title }}">
-  <meta property="og:description" content="Samen met dorpen in Gambia werken we aan projecten die blijven.">
-  <meta property="og:image" content="{{ <share_card title="Projecten en vrijwilligerswerk in Gambia" image="header-bg.jpg" /> }}">
+  <meta property="og:description" content="{{ trans(key="home_summary", lang=lang) }}">
+  <meta property="og:image" content="{{ <share_card title={trans(key="tagline", lang=lang)} image="header-bg.jpg" /> }}">
   {% endblock share_meta %}
   <meta property="og:type" content="{% block og_type %}website{% endblock og_type %}">
   <meta property="og:site_name" content="{{ config.title }}">
-  <meta property="og:locale" content="nl_NL">
+  <meta property="og:locale" content="{{ trans(key="og_locale", lang=lang) }}">
   {% if current_url %}<meta property="og:url" content="{{ current_url }}">
   <link rel="canonical" href="{% block canonical %}{{ current_url }}{% endblock canonical %}">{% endif %}
+  {% if translations | length > 1 %}{% for t in translations %}<link rel="alternate" hreflang="{{ t.lang }}" href="{{ t.permalink }}">{% endfor %}{% endif %}
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -27,16 +36,16 @@
   <link rel="stylesheet" href="{{ get_url(path="css/all.min.css") }}">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:400italic,300,400,600,700,800&display=swap">
   <link rel="stylesheet" href="{{ get_url(path="clean-blog.css") }}">
-  <link rel="alternate" type="application/rss+xml" title="{{ config.title }}" href="{{ get_url(path="rss.xml") }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ config.title }}" href="{{ get_url(path="rss.xml", lang=lang) }}">
   <link rel="shortcut icon" href="{{ get_url(path="favicon.ico") }}">
 </head>
 
 <body>
-  <a class="sr-only sr-only-focusable" href="#inhoud">Naar de inhoud</a>
+  <a class="sr-only sr-only-focusable" href="#inhoud">{{ trans(key="skip_to_content", lang=lang) }}</a>
 
-  <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav" aria-label="Hoofdmenu">
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav" aria-label="{{ trans(key="main_menu", lang=lang) }}">
     <div class="container">
-      <a class="navbar-brand" href="{{ get_url(path="/") }}">Bonfari</a>
+      <a class="navbar-brand" href="{{ get_url(path="/", lang=lang, trailing_slash=true) }}">Bonfari</a>
       <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive"
         aria-controls="navbarResponsive" aria-expanded="false">
         Menu <i class="fas fa-bars" aria-hidden="true"></i>
@@ -44,9 +53,10 @@
       <div class="collapse navbar-collapse" id="navbarResponsive">
         <ul class="navbar-nav ml-auto align-items-lg-center">
           {% for item in config.extra.clean_blog_menu %}
-          <li class="nav-item"><a class="nav-link" href="{{ get_url(path=item.url) }}">{{ item.name }}</a></li>
+          {% if not item.only or item.only == lang %}<li class="nav-item"><a class="nav-link" href="{{ get_url(path=item.url, lang=lang, trailing_slash=true) }}">{{ trans(key=item.name, lang=lang) }}</a></li>{% endif %}
           {% endfor %}
-          <li class="nav-item"><a class="btn btn-primary" href="{{ get_url(path="/doneren/") }}">Doneren</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ other_url }}" hreflang="{{ other }}" lang="{{ other }}" data-lang="{{ other }}" aria-label="{{ "English" if other == "en" else "Nederlands" }}"><img class="flag" src="{{ get_url(path="/img/flag-" ~ other ~ ".svg") }}" alt="" width="18" height="12"> {{ other | upper }}</a></li>
+          <li class="nav-item"><a class="btn btn-primary" href="{{ get_url(path="/doneren/", lang=lang, trailing_slash=true) }}">{{ trans(key="donate", lang=lang) }}</a></li>
         </ul>
       </div>
     </div>
@@ -68,17 +78,17 @@
       <ul class="list-inline text-center">
         {% for item in config.extra.clean_blog_social %}
         <li class="list-inline-item">
-          <a href="{{ item.url | replace(from="$BASE_URL", to=config.base_url) }}" aria-label="{{ item.name }}">
+          <a href="{{ item.url | replace(from="$BASE_URL", to=get_url(path="/", lang=lang)) }}" aria-label="{{ item.name }}">
             <span class="fa-stack fa-lg" aria-hidden="true"><i class="fas fa-circle fa-stack-2x"></i><i class="{{ item.icon }} fa-stack-1x fa-inverse"></i></span>
           </a>
         </li>
         {% endfor %}
       </ul>
       <form class="newsletter" action="https://bonfari.us13.list-manage.com/subscribe/post?u=8fcd97d6b4c64a30cde8f37e0&amp;id=c05f33eaf2&amp;f_id=0016efeaf0" method="post">
-        <label class="sr-only" for="mce-EMAIL">E-mailadres voor de nieuwsbrief</label>
-        <input type="email" name="EMAIL" class="form-control" id="mce-EMAIL" placeholder="Nieuwsbrief? Vul je e-mail in" required>
+        <label class="sr-only" for="mce-EMAIL">{{ trans(key="newsletter_label", lang=lang) }}</label>
+        <input type="email" name="EMAIL" class="form-control" id="mce-EMAIL" placeholder="{{ trans(key="newsletter_hint", lang=lang) }}" required>
         <div style="position: absolute; left: -5000px;" aria-hidden="true"><input type="text" name="b_8fcd97d6b4c64a30cde8f37e0_c05f33eaf2" tabindex="-1" value=""></div>
-        <button type="submit" name="subscribe" class="btn btn-secondary">Inschrijven</button>
+        <button type="submit" name="subscribe" class="btn btn-secondary">{{ trans(key="subscribe", lang=lang) }}</button>
       </form>
       <p class="copyright">&copy; {{ config.title }} {{ now() | date(format="%Y") }} &middot; Willem van Millenberchstraat 21, Eindhoven &middot; RSIN 856359828</p>
     </div>

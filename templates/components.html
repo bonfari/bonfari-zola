@@ -12,7 +12,7 @@
     <img src="{{ <photo_url path={<page_photo page={post} />} opts="c_fill,g_auto,f_auto,q_auto,w_600,ar_3:2" /> }}" alt="">
   </div>
   <div class="project-card-text">
-    <p class="post-meta">{{ post.date | date(format="d MMMM y", locale="nl") }}</p>
+    <p class="post-meta">{{ post.date | date(format="d MMMM y", locale=post.lang) }}</p>
     <h2>{{ post.title }}</h2>
     {% set words = (post.description or post.summary or post.content) | striptags | trim | split(pat=" ") %}
     <p>{{ words[:20] | join(sep=" ") | safe }}{% if words | length > 20 %}&hellip;{% endif %}</p>
@@ -31,16 +31,16 @@
 
 {% component byline(post) %}
 <p class="post-meta">
-  Door {{ post.extra.author or "Stichting Bonfari" }}{% if post.date %} op {{ post.date | date(format="d MMMM y", locale="nl") }}{% endif %}
-  {% for tag in post.taxonomies?.tags or [] %}<a class="tag" href="{{ get_taxonomy_url(kind="tags", term=tag) }}">#{{ tag }}</a> {% endfor %}
+  {{ trans(key="by", lang=post.lang) }} {{ post.extra.author or "Stichting Bonfari" }}{% if post.date %} {{ trans(key="on", lang=post.lang) }} {{ post.date | date(format="d MMMM y", locale=post.lang) }}{% endif %}
+  {% for tag in post.taxonomies?.tags or [] %}<a class="tag" href="{{ get_taxonomy_url(kind="tags", term=tag, lang=post.lang) }}">#{{ tag }}</a> {% endfor %}
 </p>
 {% endcomponent byline %}
 
 {% component project_card(project) %}
 <a class="project-card" href="{{ project.permalink }}">
   <div class="project-card-photo">
-    {% if project.extra.image %}<img src="{{ <photo_url path={project.extra.image} opts="c_fill,g_auto,f_auto,q_auto,w_600,ar_3:2" /> }}" alt="">{% else %}<span class="photo-pending">Foto volgt</span>{% endif %}
-    <span class="status{% if project.extra.afgerond %} status-done{% endif %}">{{ "Afgerond" if project.extra.afgerond else "Nu steun nodig" }}</span>
+    {% if project.extra.image %}<img src="{{ <photo_url path={project.extra.image} opts="c_fill,g_auto,f_auto,q_auto,w_600,ar_3:2" /> }}" alt="">{% else %}<span class="photo-pending">{{ trans(key="photo_pending", lang=project.lang) }}</span>{% endif %}
+    <span class="status{% if project.extra.afgerond %} status-done{% endif %}">{{ trans(key="completed" if project.extra.afgerond else "needs_support", lang=project.lang) }}</span>
   </div>
   <div class="project-card-text">
     <h3>{{ project.title }}</h3>
@@ -49,30 +49,30 @@
 </a>
 {% endcomponent project_card %}
 
-{% component budget(items) %}
+{% component budget(items, lang: string) %}
 {% set known = [i.amount for i in items if i.amount] %}
 <table class="budget">
-  <thead><tr><th scope="col">Onderdeel</th><th scope="col">Status</th>{% if known %}<th scope="col" class="amount">Bedrag</th>{% endif %}</tr></thead>
+  <thead><tr><th scope="col">{{ trans(key="item", lang=lang) }}</th><th scope="col">Status</th>{% if known %}<th scope="col" class="amount">{{ trans(key="amount", lang=lang) }}</th>{% endif %}</tr></thead>
   <tbody>
     {% for i in items %}
-    <tr><td>{{ i.item }}{% if i.text %}<span class="budget-text">{{ i.text }}</span>{% endif %}</td><td class="text-nowrap">{{ i.status }}</td>{% if known %}<td class="amount">{% if i.amount %}&euro;&nbsp;{{ i.amount | num_format(locale="nl") }}{% else %}volgt{% endif %}</td>{% endif %}</tr>
+    <tr><td>{{ i.item }}{% if i.text %}<span class="budget-text">{{ i.text }}</span>{% endif %}</td><td class="text-nowrap">{{ trans(key=i.status, lang=lang) }}</td>{% if known %}<td class="amount">{% if i.amount %}&euro;&nbsp;{{ i.amount | num_format(locale=lang) }}{% else %}{{ trans(key="to_follow", lang=lang) }}{% endif %}</td>{% endif %}</tr>
     {% endfor %}
   </tbody>
-  {% if known %}<tfoot><tr><th scope="row" colspan="2">Totaal</th><td class="amount">
-    {% if known | length == items | length %}{% set_global total = 0 %}{% for a in known %}{% set_global total = total + a %}{% endfor %}&euro;&nbsp;{{ total | num_format(locale="nl") }}{% else %}volgt na offertes{% endif %}
+  {% if known %}<tfoot><tr><th scope="row" colspan="2">{{ trans(key="total", lang=lang) }}</th><td class="amount">
+    {% if known | length == items | length %}{% set_global total = 0 %}{% for a in known %}{% set_global total = total + a %}{% endfor %}&euro;&nbsp;{{ total | num_format(locale=lang) }}{% else %}{{ trans(key="after_quotes", lang=lang) }}{% endif %}
   </td></tr></tfoot>{% endif %}
 </table>
 {% endcomponent budget %}
 
-{% component donate_box(reference: string) %}
+{% component donate_box(reference: string, lang: string) %}
 <div class="donate-box" id="doneren">
-  <h2>Doneer</h2>
+  <h2>{{ trans(key="donate_verb", lang=lang) }}</h2>
   <dl>
-    <dt>IBAN</dt><dd><strong>NL74 RBRB 0939 7752 47</strong> <button type="button" class="copy" data-copy="NL74RBRB0939775247">Kopieer<span class="sr-only"> IBAN</span></button></dd>
-    <dt>Ten name van</dt><dd>Stichting Bonfari</dd>
-    <dt>Omschrijving</dt><dd>{{ reference }} <button type="button" class="copy" data-copy="{{ reference }}">Kopieer<span class="sr-only"> omschrijving</span></button></dd>
+    <dt>IBAN</dt><dd><strong>NL74 RBRB 0939 7752 47</strong> <button type="button" class="copy" data-copy="NL74RBRB0939775247">{{ trans(key="copy", lang=lang) }}<span class="sr-only"> IBAN</span></button></dd>
+    <dt>{{ trans(key="account_name", lang=lang) }}</dt><dd>Stichting Bonfari</dd>
+    <dt>{{ trans(key="reference", lang=lang) }}</dt><dd>{{ reference }} <button type="button" class="copy" data-copy="{{ reference }}">{{ trans(key="copy", lang=lang) }}<span class="sr-only"> {{ trans(key="reference", lang=lang) | lower }}</span></button></dd>
   </dl>
-  <p class="small">Stichting Bonfari is een ANBI (RSIN 856359828). Je gift kan aftrekbaar zijn. <a href="{{ get_url(path="/doneren/") }}">Lees hoe dat werkt</a>.</p>
+  <p class="small">{{ trans(key="anbi_note", lang=lang) }} <a href="{{ get_url(path="/doneren/", lang=lang, trailing_slash=true) }}">{{ trans(key="how_it_works", lang=lang) }}</a>.</p>
 </div>
 {% endcomponent donate_box %}
 
@@ -80,11 +80,11 @@
 {% if image is starting_with(pat="/") %}{{ get_url(path=image) }}{% else %}https://res.cloudinary.com/bonfari/image/upload/c_fill,g_auto,w_600,h_630/c_pad,g_east,w_1200,h_630,b_rgb:f05f40/co_white,c_fit,w_500,l_text:Open%20Sans_56_bold:{{ title | urlencode_strict | replace(from="%2C", to="%252C") | replace(from="%2F", to="%252F") }},g_west,x_50,y_-20/co_white,l_text:Open%20Sans_30:Stichting%20Bonfari,g_south_west,x_50,y_50/f_jpg,q_auto/v1594394902/{{ image }}{% endif %}
 {%- endcomponent share_card %}
 
-{% component share(url: string, title: string, message: string, image: string) %}
+{% component share(url: string, title: string, message: string, image: string, lang: string) %}
 <section class="share" id="delen">
-  <h2>Deel het verder</h2>
+  <h2>{{ trans(key="share_on", lang=lang) }}</h2>
   <div class="share-preview">
-    <img src="{{ image }}" alt="Voorbeeld van het plaatje bij je bericht" width="1200" height="630" loading="lazy">
+    <img src="{{ image }}" alt="{{ trans(key="share_image_alt", lang=lang) }}" width="1200" height="630" loading="lazy">
     <p>&ldquo;{{ message }}&rdquo;</p>
   </div>
   <div class="share-buttons">
@@ -96,19 +96,19 @@
     <a href="https://www.instagram.com/" data-copy="{{ message }} {{ url }}" data-phone-share target="_blank" rel="noopener"><i class="fab fa-instagram" aria-hidden="true"></i> Instagram</a>
     <button type="button" data-copy="{{ message }} {{ url }}" data-phone-share><i class="fas fa-comment" aria-hidden="true"></i> Signal</button>
     <a href="mailto:?subject={{ title | urlencode_strict }}&amp;body={{ (message ~ "\n\n" ~ url) | urlencode_strict }}"><i class="fas fa-envelope" aria-hidden="true"></i> E-mail</a>
-    <button type="button" data-copy="{{ message }} {{ url }}"><i class="fas fa-link" aria-hidden="true"></i> Kopieer bericht</button>
-    <button type="button" data-share-title="{{ title }}" data-share-text="{{ message }}" data-share-url="{{ url }}" hidden><i class="fas fa-share-alt" aria-hidden="true"></i> Meer</button>
+    <button type="button" data-copy="{{ message }} {{ url }}"><i class="fas fa-link" aria-hidden="true"></i> {{ trans(key="copy_message", lang=lang) }}</button>
+    <button type="button" data-share-title="{{ title }}" data-share-text="{{ message }}" data-share-url="{{ url }}" hidden><i class="fas fa-share-alt" aria-hidden="true"></i> {{ trans(key="more", lang=lang) }}</button>
   </div>
-  <p class="small">Bij Facebook, LinkedIn, Instagram en Signal kunnen we de tekst niet vooraf invullen. We kopi&euml;ren het bericht voor je, dan hoef je het alleen nog te plakken. Op je telefoon kies je Instagram of Signal in het deelmenu. Voor een Instagrambericht kun je <a href="{{ image }}" target="_blank" rel="noopener">dit plaatje</a> bewaren.</p>
+  <p class="small">{{ trans(key="share_help", lang=lang) }} <a href="{{ image }}" target="_blank" rel="noopener">{{ trans(key="save_image", lang=lang) }}</a>.</p>
 </section>
 {% endcomponent share %}
 
 {% component share_page(page) %}
 {% set title = page.title or "Stichting Bonfari" %}
 {% if page.extra.share_text %}{% set message = page.extra.share_text %}
-{% elif page.extra.afgerond %}{% set message = "Kijk wat er met hulp van Stichting Bonfari is gelukt in Gambia: " ~ title ~ "." %}
-{% elif page.extra.donate %}{% set message = "Ik steun Stichting Bonfari, een kleine stichting met projecten in Gambia. Doe je mee?" %}
-{% else %}{% set message = title ~ ". Een bericht van Stichting Bonfari, een kleine stichting met projecten in Gambia." %}{% endif %}
+{% elif page.extra.afgerond %}{% set message = trans(key="share_done", lang=page.lang) ~ " " ~ title ~ "." %}
+{% elif page.extra.donate %}{% set message = trans(key="share_donate", lang=page.lang) %}
+{% else %}{% set message = title ~ ". " ~ trans(key="share_default", lang=page.lang) %}{% endif %}
 {% set image = <share_card title={title} image={page.extra.share_image or <page_photo page={page} />} /> %}
-{{ <share url={page.permalink} title={title} message={message} image={image} /> }}
+{{ <share url={page.permalink} title={title} message={message} image={image} lang={page.lang} /> }}
 {% endcomponent share_page %}

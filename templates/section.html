@@ -25,28 +25,28 @@
     </div>
     {% if parts %}
     <aside class="col-lg-4 d-none d-lg-block">
-      <nav class="page-nav" aria-label="Op deze pagina">
-        <h2>Op deze pagina</h2>
+      <nav class="page-nav" aria-label="{{ trans(key="on_this_page", lang=lang) }}">
+        <h2>{{ trans(key="on_this_page", lang=lang) }}</h2>
         {% for page in parts %}
         <a href="#{{ page.slug }}">{{ page.title }}</a>
         {% for heading in page.toc %}<a class="page-nav-sub" href="#{{ heading.id }}">{{ heading.title }}</a>{% endfor %}
         {% endfor %}
-        {% if section.extra.open_projects %}<a href="#openstaande-projecten">Openstaande projecten</a>{% endif %}
-        <a href="#help-mee">Help mee</a>
+        {% if section.extra.open_projects %}<a href="#openstaande-projecten">{{ trans(key="open_projects", lang=lang) }}</a>{% endif %}
+        <a href="#help-mee">{{ trans(key="help", lang=lang) }}</a>
       </nav>
     </aside>
     {% endif %}
   </div>
   {% if section.extra.open_projects %}
-  {% set projects = get_section(path="projecten/_index.md") %}
+  {% set projects = get_section(path="projecten/_index.md", lang=lang) %}
   {% set open = [p for p in projects.pages if not p.extra.afgerond] %}
-  <section class="project-part" id="openstaande-projecten"><h2>Openstaande projecten</h2><div class="card-grid">{% for project in open %}{{ <project_card project={project} /> }}{% endfor %}</div></section>
+  <section class="project-part" id="openstaande-projecten"><h2>{{ trans(key="open_projects", lang=lang) }}</h2><div class="card-grid">{% for project in open %}{{ <project_card project={project} /> }}{% endfor %}</div></section>
   {% endif %}
   <div class="cta" id="help-mee">
-    <h2>Help mee</h2>
-    <p>Het bestuur werkt onbetaald en onze boekhouding is openbaar.</p>
-    <a class="btn btn-primary" href="{{ get_url(path="/doneren/") }}">Doneren</a>
-    <a class="btn btn-secondary" href="{{ get_url(path="/projecten/") }}">Bekijk de projecten</a>
+    <h2>{{ trans(key="help", lang=lang) }}</h2>
+    <p>{{ trans(key="help_text", lang=lang) }}</p>
+    <a class="btn btn-primary" href="{{ get_url(path="/doneren/", lang=lang, trailing_slash=true) }}">{{ trans(key="donate", lang=lang) }}</a>
+    <a class="btn btn-secondary" href="{{ get_url(path="/projecten/", lang=lang, trailing_slash=true) }}">{{ trans(key="view_projects", lang=lang) }}</a>
   </div>
 </div>
 {% endblock content %}

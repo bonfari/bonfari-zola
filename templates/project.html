@@ -5,8 +5,8 @@
 {% set done = [p for p in section.pages if p.extra.afgerond] %}
 <div class="container">
   {% if open %}
-  <section class="project-group"><h2>Nu steun nodig</h2><div class="card-grid card-grid-large">{% for project in open %}{{ <project_card project={project} /> }}{% endfor %}</div></section>
+  <section class="project-group"><h2>{{ trans(key="needs_support", lang=lang) }}</h2><div class="card-grid card-grid-large">{% for project in open %}{{ <project_card project={project} /> }}{% endfor %}</div></section>
   {% endif %}
-  <section class="project-group"><h2>Afgeronde projecten</h2><div class="card-grid">{% for project in done %}{{ <project_card project={project} /> }}{% endfor %}</div></section>
+  <section class="project-group"><h2>{{ trans(key="done_projects", lang=lang) }}</h2><div class="card-grid">{% for project in done %}{{ <project_card project={project} /> }}{% endfor %}</div></section>
 </div>
 {% endblock content %}
