@@ -6,7 +6,7 @@ command = "zola build"
 ZOLA_VERSION = "0.23.6"
 
 [context.deploy-preview]
-command = "zola build --base-url $DEPLOY_PRIME_URL"
+command = "zola build --drafts --base-url $DEPLOY_PRIME_URL"
 
 [[redirects]]
 from = "/projecten/page/*"

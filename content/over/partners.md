@@ -3,7 +3,7 @@ title = "Partners"
 weight = 3
 +++
 
-Iedereen heeft wel eens hulp nodig en ook wij schromen niet om om hulp te vragen.
+Iedereen heeft wel eens hulp nodig en ook wij schromen niet om hulp te vragen.
 
 <div class="people">
 {{ <person name="Joes" photo="bestuur_vrienden/joes.jpg" /> }}

@@ -27,7 +27,12 @@
     <aside class="col-lg-4 d-none d-lg-block">
       <nav class="page-nav" aria-label="Op deze pagina">
         <h2>Op deze pagina</h2>
-        {% for page in parts %}<a href="#{{ page.slug }}">{{ page.title }}</a>{% endfor %}
+        {% for page in parts %}
+        <a href="#{{ page.slug }}">{{ page.title }}</a>
+        {% for heading in page.toc %}<a class="page-nav-sub" href="#{{ heading.id }}">{{ heading.title }}</a>{% endfor %}
+        {% endfor %}
+        {% if section.extra.open_projects %}<a href="#openstaande-projecten">Openstaande projecten</a>{% endif %}
+        <a href="#help-mee">Help mee</a>
       </nav>
     </aside>
     {% endif %}
@@ -35,9 +40,9 @@
   {% if section.extra.open_projects %}
   {% set projects = get_section(path="projecten/_index.md") %}
   {% set open = [p for p in projects.pages if not p.extra.afgerond] %}
-  <section class="project-part"><h2>Openstaande projecten</h2><div class="card-grid">{% for project in open %}{{ <project_card project={project} /> }}{% endfor %}</div></section>
+  <section class="project-part" id="openstaande-projecten"><h2>Openstaande projecten</h2><div class="card-grid">{% for project in open %}{{ <project_card project={project} /> }}{% endfor %}</div></section>
   {% endif %}
-  <div class="cta">
+  <div class="cta" id="help-mee">
     <h2>Help mee</h2>
     <p>Het bestuur werkt onbetaald en onze boekhouding is openbaar.</p>
     <a class="btn btn-primary" href="{{ get_url(path="/doneren/") }}">Doneren</a>

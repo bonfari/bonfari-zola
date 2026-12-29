@@ -9,7 +9,7 @@ col = "col-xs-12 col-sm-4"
 author = "Stichting Bonfari"
 image = "Watertoren_af"
 afgerond = true
-budget_note = "Bron: onze openbare realisaties. Afgerond op hele euro's."
+budget_note = "Bron: onze openbare realisaties. Afgerond op hele euro's. De uitbreiding van 2024-2025 staat hier nog niet bij."
 
 [[extra.facts]]
 label = "Waar"
@@ -25,7 +25,7 @@ value = "Dorpscomité van Tintinto"
 
 [[extra.facts]]
 label = "Stand van zaken"
-value = "Afgerond en later uitgebreid"
+value = "Afgerond in 2023, daarna uitbreiding"
 
 [[extra.budget]]
 item = "Bouw van de watertoren"

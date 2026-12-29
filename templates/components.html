@@ -32,11 +32,11 @@
 </p>
 {% endcomponent byline %}
 
-{% component project_card(project, badge: bool = true) %}
+{% component project_card(project) %}
 <a class="project-card" href="{{ project.permalink }}">
   <div class="project-card-photo">
     {% if project.extra.image %}<img src="{{ <photo_url path={project.extra.image} opts="c_fill,g_auto,f_auto,q_auto,w_600,ar_3:2" /> }}" alt="">{% else %}<span class="photo-pending">Foto volgt</span>{% endif %}
-    {% if badge %}<span class="status{% if project.extra.afgerond %} status-done{% endif %}">{{ "Afgerond" if project.extra.afgerond else "Nu steun nodig" }}</span>{% endif %}
+    <span class="status{% if project.extra.afgerond %} status-done{% endif %}">{{ "Afgerond" if project.extra.afgerond else "Nu steun nodig" }}</span>
   </div>
   <div class="project-card-text">
     <h3>{{ project.title }}</h3>

@@ -6,7 +6,13 @@ document.addEventListener("click", async (event) => {
     navigator.share({ text: button.dataset.copy });
     return;
   }
-  await navigator.clipboard.writeText(button.dataset.copy);
+  try {
+    await navigator.clipboard.writeText(button.dataset.copy);
+  } catch {
+    prompt("Kopiëren lukte niet. Kopieer de tekst hier:", button.dataset.copy);
+    return;
+  }
+  if (button.disabled) return;
   const label = button.innerHTML;
   button.textContent = "Gekopieerd";
   button.disabled = true;

@@ -7,7 +7,7 @@
 {% block canonical %}{% set parent = page.ancestors | last %}{% if page.date or parent == "_index.md" %}{{ page.permalink }}{% else %}{% set section = get_section(path=parent) %}{{ section.permalink }}{% endif %}{% endblock canonical %}
 
 {% block share_meta %}
-{% set summary = page.description or page.content | striptags | trim | truncate(length=155) | replace(from='"', to="&quot;") %}
+{% set summary = (page.description or page.content) | striptags | trim | truncate(length=155) | replace(from='"', to="&quot;") %}
 <meta name="description" content="{{ summary | safe }}">
 <meta property="og:title" content="{{ page.title or config.title }}">
 <meta property="og:description" content="{{ summary | safe }}">

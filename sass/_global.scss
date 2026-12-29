@@ -208,18 +208,26 @@ main .narrow {
 }
 
 .value-card {
-  text-align: center;
+  padding: 1.5rem;
+  background: $gray-100;
   i {
-    width: 4.5rem;
+    width: 3rem;
     border-radius: 50%;
     background: $orange;
     color: $white;
-    font-size: 1.75rem;
-    line-height: 4.5rem;
+    font-size: 1.25rem;
+    line-height: 3rem;
+    text-align: center;
   }
   h3 {
-    margin: 0.75rem 0 0.5rem;
+    margin: 1rem 0 0.5rem;
     font-size: 1.25rem;
+  }
+  p {
+    margin-bottom: 0.75rem;
+  }
+  a {
+    margin-right: 1.25rem;
   }
 }
 
@@ -256,6 +264,10 @@ main .narrow {
   a {
     display: block;
     padding: 0.25rem 0;
+  }
+  .page-nav-sub {
+    padding-left: 1rem;
+    font-size: 0.875rem;
   }
 }
 

@@ -67,6 +67,8 @@ collections:
                     [
                         { label: "author", name: "author", widget: "string", default: "Stichting Bonfari", required: True},
                         { label: "image", name: "image", widget: "string", default: "sun", required: True},
+                        { label: "Eigen deelplaatje (leeg = automatisch)", name: "share_image", widget: "string", required: false},
+                        { label: "Andere foto bovenaan de pagina", name: "header_image", widget: "string", required: false},
                         { label: "afgerond", name: "afgerond", widget: "boolean", default: false},
                         { label: "Omschrijving bij overboeking", name: "reference", widget: "string", required: false},
                         { label: "Bericht bij delen", name: "share_text", widget: "text", required: false},
@@ -74,7 +76,7 @@ collections:
                             { label: "Label", name: "label", widget: "string" },
                             { label: "Tekst", name: "value", widget: "string" },
                         ]},
-                        { label: "Fases", name: "phases", widget: "list", required: false, fields: [
+                        { label: "Fasen", name: "phases", widget: "list", required: false, fields: [
                             { label: "Titel", name: "title", widget: "string" },
                             { label: "Tekst", name: "text", widget: "text" },
                             { label: "Hier zamelen we nu voor in", name: "current", widget: "boolean", default: false, required: false },

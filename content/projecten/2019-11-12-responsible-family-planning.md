@@ -17,7 +17,7 @@ value = "Tintinto en omgeving, Gambia"
 
 [[extra.facts]]
 label = "Wat"
-value = "Voorlichting en twee opleidingen"
+value = "Voorlichting en opleidingen"
 
 [[extra.facts]]
 label = "Samen met"
