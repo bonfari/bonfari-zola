@@ -1,5 +1,6 @@
 +++
 title = "Smartphone actie studenten"
+slug = "smartphones-for-students"
 date = 2021-04-18T10:23:33.811Z
 draft = false
 

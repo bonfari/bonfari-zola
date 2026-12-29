@@ -1,5 +1,6 @@
 +++
 title = "Zoek de verschillen"
+slug = "spot-the-differences"
 date = 2016-10-19T19:47:12.078Z
 draft = false
 

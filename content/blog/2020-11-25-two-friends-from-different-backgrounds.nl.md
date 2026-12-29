@@ -1,5 +1,6 @@
 +++
 title = "Two friends from different backgrounds"
+slug = "two-friends-from-different-backgrounds"
 date = 2016-12-25T19:14:15.900Z
 draft = false
 

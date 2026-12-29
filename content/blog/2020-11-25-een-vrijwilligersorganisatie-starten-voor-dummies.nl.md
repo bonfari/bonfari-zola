@@ -1,5 +1,6 @@
 +++
 title = "Een vrijwilligersorganisatie starten voor dummies"
+slug = "starting-a-foundation"
 date = 2016-09-07T19:12:12.214Z
 draft = false
 

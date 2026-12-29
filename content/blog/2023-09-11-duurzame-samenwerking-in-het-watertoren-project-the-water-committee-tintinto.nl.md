@@ -1,5 +1,6 @@
 +++
 title = "Duurzame samenwerking in het Watertoren project:  The Water Committee Tintinto"
+slug = "water-tower-committee"
 date = 2023-09-11T09:04:45.905Z
 draft = false
 

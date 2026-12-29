@@ -25,7 +25,9 @@ When you add or change text:
 7. Components do not know the language. Pass `lang`, or use `page.lang`.
 8. Links in templates: `get_url(path="/projecten/", lang=lang, trailing_slash=true)`. Leave `lang` out for images, CSS and scripts.
 
-Until the blog is translated, the check skips `content/blog/` and the English menu hides the blog. In the CMS, posts are Dutch only too, because saving one with both languages would make an empty English page. To finish: remove the `blog/` exception in `templates/base.html` and `only = "nl"` in `config.toml`, and add `i18n: true` to the `blogs` collection in `static/admin/config.yml`.
+Each blog post has one short English `slug`, the same in both files, which sets its address: `/blog/water-tower-committee/` and `/en/blog/water-tower-committee/`. Do not change a slug after publishing. If you must, add the old address to `static/_redirects`.
+
+Saving a post or project in the CMS with an empty English side stops the build. The live site then stays as it was until the English is filled in.
 
 The homepage sends browsers set to English to `/en/` (`netlify.toml`). The NL / EN button stores the choice in the cookie `nf_lang`, which wins. Other pages never redirect, so a shared link always opens the page that was shared. This works only on Netlify, not locally.
 

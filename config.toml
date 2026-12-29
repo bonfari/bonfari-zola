@@ -227,7 +227,7 @@ clean_blog_menu = [
     {url = "/projecten/", name = "menu_projects"},
     {url = "/type/financien/", name = "finances"},
     {url = "/over/", name = "menu_about"},
-    {url = "/blog/", name = "menu_blog", only = "nl"},
+    {url = "/blog/", name = "menu_blog"},
 ]
 
 clean_blog_social = [

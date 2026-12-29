@@ -30,3 +30,8 @@ if (navigator.share) {
     button.addEventListener("click", () => navigator.share({ title, text, url }));
   });
 }
+
+const header = document.getElementById("mainNav");
+const colourHeader = () => header.classList.toggle("is-fixed", scrollY > 0);
+addEventListener("scroll", colourHeader, { passive: true });
+colourHeader();

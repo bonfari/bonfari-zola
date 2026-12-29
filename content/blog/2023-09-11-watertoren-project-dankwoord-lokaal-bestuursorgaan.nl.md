@@ -1,5 +1,6 @@
 +++
 title = "Watertoren project - Dankwoord Lokaal bestuursorgaan"
+slug = "water-tower-thank-you"
 date = 2023-11-02T10:19:34.144Z
 draft = false
 

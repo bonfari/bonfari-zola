@@ -1,5 +1,6 @@
 +++
 title = "De watertoren staat! - Doneer nu voor de laatste fase"
+slug = "water-tower-final-phase"
 date = 2022-12-16T16:21:19.106Z
 draft = false
 

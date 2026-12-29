@@ -1,5 +1,6 @@
 +++
 title = "Studeren kun je leren"
+slug = "learning-to-study"
 date = 2016-11-29T19:13:48.648Z
 draft = false
 
