@@ -9,7 +9,7 @@
 <meta name="description" content="{{ "Zo gaan we met geld om: van begroting tot openbare boekhouding en realisatie per project." if term.slug == "financien" else "Berichten van Stichting Bonfari." }}">
 <meta property="og:title" content="{{ "Financiën" if term.slug == "financien" else term.name }} - {{ config.title }}">
 <meta property="og:description" content="{{ "Zo gaan we met geld om: van begroting tot openbare boekhouding en realisatie per project." if term.slug == "financien" else "Berichten van Stichting Bonfari." }}">
-<meta property="og:image" content="https://res.cloudinary.com/bonfari/image/upload/c_fill,w_1200,h_630,f_jpg,q_auto/v1594670934/header-bg.jpg">
+<meta property="og:image" content="{{ <share_card title={"Financiën" if term.slug == "financien" else term.name} image="header-bg.jpg" /> }}">
 {% endblock share_meta %}
 
 {% block before_posts %}

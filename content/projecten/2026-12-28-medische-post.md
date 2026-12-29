@@ -2,7 +2,7 @@
 title = "Een medische post bij Wilma's School"
 description = "Samen met het dorp bouwen we een bestaand gebouw om tot een kleine medische post. Voor een spreekuur, wondzorg en voorlichting dicht bij huis."
 date = 2026-12-28
-draft = true
+draft = false
 
 [extra]
 author = "Stichting Bonfari"

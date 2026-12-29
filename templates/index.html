@@ -16,7 +16,7 @@
 {% set projects = project_section.pages %}
 {% set open = [p for p in projects if not p.extra.afgerond] %}
 {% set done = [p for p in projects if p.extra.afgerond] %}
-{% set shown = [...open, ...done] %}{% set shown = shown[:3] %}
+{% set shown = [...open, ...done] %}{% set shown = shown[:4] %}
 <section class="container page-section">
   <h2>Onze projecten</h2>
   <div class="card-grid">{% for project in shown %}{{ <project_card project={project} /> }}{% endfor %}</div>
@@ -34,9 +34,10 @@
 <section class="container page-section">
   <h2>Laatste nieuws</h2>
   <div class="card-grid">
-    {% for post in news.pages[:3] %}
+    {% for post in news.pages[:8] %}
     {{ <post_item post={post} /> }}
     {% endfor %}
   </div>
+  <p class="text-center"><a class="btn btn-secondary" href="{{ get_url(path="/blog/") }}">Alle berichten</a></p>
 </section>
 {% endblock content %}
