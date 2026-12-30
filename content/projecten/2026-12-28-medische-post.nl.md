@@ -1,6 +1,6 @@
 +++
-title = "Een medische post bij Wilma's School"
-description = "Samen met het dorp bouwen we een bestaand gebouw om tot een kleine medische post. Voor een spreekuur, wondzorg en voorlichting dicht bij huis."
+title = "Een medische post in Tintinto"
+description = "Samen met het dorp bouwen we een bestaand gebouw om tot een kleine medische post. Voor een spreekuur, wondzorg en medicijnen dicht bij huis."
 date = 2026-12-28
 draft = false
 
@@ -10,12 +10,12 @@ afgerond = false
 image = "/img/medische-post.jpg"
 reference = "Medische post"
 share_image = "/img/medische-post-delen.jpg"
-share_text = "Samen met het dorp bouwen we een bestaand gebouw bij Wilma's School in Gambia om tot een kleine medische post. Help je mee, met een gift of door dit te delen?"
+share_text = "Samen met het dorp bouwen we een bestaand gebouw in Tintinto, Gambia, om tot een kleine medische post. Help je mee, met een gift of door dit te delen?"
 budget_note = "We vragen via het dorpscomité lokale offertes op. Zodra een prijs bekend is, staat die hier."
 
 [[extra.facts]]
 label = "Waar"
-value = "Wilma's School in Brufut, Gambia"
+value = "Voormalige Wilma's School in Tintinto, Gambia"
 
 [[extra.facts]]
 label = "Gebouw"
@@ -23,7 +23,7 @@ value = "Bestaand, met vier ruimtes"
 
 [[extra.facts]]
 label = "Samen met"
-value = "Dorpscomité en dorpsgezondheidswerker"
+value = "Dorpscomité (VDC) van Tintinto"
 
 [[extra.facts]]
 label = "Stand van zaken"
@@ -31,55 +31,61 @@ value = "In voorbereiding, offertes volgen"
 
 [[extra.phases]]
 title = "Goedkeuring en ontwerp"
-text = "Afstemming met de zorgautoriteiten, opname van het gebouw en een begroting op basis van lokale offertes."
+text = "Het gebouw is bekeken en er is een eerste plattegrond. Nu volgen de afstemming met de zorgautoriteiten en een begroting op basis van lokale offertes."
 
 [[extra.phases]]
 title = "Een veilige start"
-text = "Een spreekkamer, een ruimte voor wondzorg en een afsluitbare apotheek. Met water, stroom, sanitair, inrichting en bevoegd personeel."
+text = "Een spreekkamer, een ruimte voor wondzorg en een afsluitbare apotheek, met buiten een overdekte wachtplek. Met water, stroom, toiletten en inrichting."
 current = true
 
 [[extra.phases]]
-title = "Vier ruimtes compleet"
-text = "Een ruimte met bedden voor korte observatie en een personeelsruimte erbij."
+title = "Overdracht aan het dorp"
+text = "De gezondheidscommissie van het dorp beheert en onderhoudt de post."
 
 [[extra.phases]]
-title = "Ontmoeten en leren"
-text = "Een grote overdekte bantaba als wachtruimte en plek voor voorlichting, met tuin en schaduwbomen."
+title = "De vierde ruimte"
+text = "Deze ruimte heeft nog geen vaste bestemming. Misschien wordt het een plek voor korte observatie of een personeelsruimte."
 
 [[extra.budget]]
-item = "Water en sanitair"
-text = "Stromend water, handwasplekken met zeep en toiletten voor personeel en patiënten."
+item = "Water en toiletten"
+text = "Een eigen boorput, een kleine watertoren, leidingen en kranen. En twee afsluitbare toiletten voor personeel. Voor bezoekers zijn er al toiletten."
 status = "offerte volgt"
 
 [[extra.budget]]
 item = "Elektriciteit"
-text = "Een eigen meter, bedrading, stopcontacten en verlichting."
+text = "Het stroomnet komt al tot aan het terrein. Nog nodig: een aansluiting, een meter, bedrading, stopcontacten, verlichting en ventilatoren."
 status = "offerte volgt"
 
 [[extra.budget]]
 item = "Verbouwing"
-text = "Tussenwanden, plafonds en ventilatoren, zodat de ruimtes privé en koel genoeg zijn."
+text = "Tussenwanden, verlaagde plafonds, deuren, horren, en vloeren en muren die goed schoon te houden zijn."
+status = "offerte volgt"
+
+[[extra.budget]]
+item = "Wachtplek"
+text = "Een overdekte wachtplek buiten met zitplaatsen, apart van de behandelruimtes."
 status = "offerte volgt"
 
 [[extra.budget]]
 item = "Spreekkamer en wondzorg"
-text = "Onderzoeksbanken, kasten, een bureau en basisapparatuur zoals een bloeddrukmeter."
+text = "Een bureau, stoelen, een onderzoeksbank, een handwasplek en een veilige manier om medisch afval af te voeren."
 status = "offerte volgt"
 
 [[extra.budget]]
 item = "Apotheek"
-text = "Afsluitbare kasten, een koelkast als die nodig is en een startvoorraad die zorgverleners vooraf goedkeuren."
+text = "Planken, een voorraadregister en temperatuurcontrole, en koeling als de medicijnen dat nodig hebben. Plus een startvoorraad die zorgverleners vooraf goedkeuren."
 status = "offerte volgt"
 
 +++
 ## Zorg dicht bij huis
 
-Op het terrein van Wilma's School staat een gebouw dat klaar is voor een nieuw leven. De muren, het dak en de tegelvloer zijn er al. Samen met het dorp willen we er een kleine medische post van maken, waar mensen terechtkunnen voor:
+Artsen en verpleegkundigen uit Brufut komen nu één keer per maand naar Tintinto. Op andere dagen moeten mensen zelf naar Brufut. Dat is ver lopen, want auto's zijn er nauwelijks. Vooral voor zwangere vrouwen, jonge kinderen en mensen die ziek zijn is dat zwaar. Ze stellen een bezoek aan de dokter uit en missen daardoor eenvoudige zorg.
+
+Op het terrein van de voormalige Wilma's School staat een gebouw dat klaar is voor een nieuw leven. De muren, het dak en de tegelvloer zijn er al. Samen met het dorp maken we er een kleine medische post van, het Tintinto Medical Centre. Mensen kunnen er straks terecht voor:
 
 - een spreekuur en onderzoek in een eigen, afgesloten ruimte
 - eenvoudige wondzorg en verband
 - medicijnen uit een veilige, afgesloten apotheek
-- voorlichting over malaria, hygiëne en de gezondheid van moeder en kind
 
 <img src="/img/medische-post.jpg" alt="Lichte ruimte in het gebouw met ramen, tegelvloer en golfplaten dak" width="1040" height="693" loading="lazy">
 <div class="photo-row">
@@ -88,13 +94,15 @@ Op het terrein van Wilma's School staat een gebouw dat klaar is voor een nieuw l
 </div>
 <p class="photo-caption">Zo zien het gebouw en het terrein er nu uit.</p>
 
-Kan de post iemand niet zelf helpen? Dan komt er een vaste verwijsroute. Brufut Medical Center is daarvoor de beoogde partner.
+Kan de post iemand niet zelf helpen? Dan komt er een vaste verwijsroute. Brufut Health Centre is daarvoor de beoogde partner.
 
 <!-- more -->
 
 ## Zo gaan we met je gift om
 
-**Het dorp denkt en beslist mee.** Het plan is besproken met het dorpscomité (VDC), de dorpsgezondheidswerker en de leiding van Brufut Medical Center. Offertes, toezicht en onderhoud beleggen we lokaal.
+**Het dorp denkt en beslist mee.** Het plan is besproken met het dorpscomité (VDC), de dorpsgezondheidswerker en de leiding van Brufut Health Centre. Offertes, toezicht en onderhoud beleggen we lokaal.
+
+**Het dorp neemt het over.** Na de bouw is de post van het dorp. Het dorpscomité heeft daarvoor al een gezondheidscommissie opgezet. Die gaat over het geld, het zorgpersoneel, de medicijnen, de schoonmaak, de veiligheid en het onderhoud.
 
 **Eerst afspraken, dan bouwen.** We geven pas geld uit aan de verbouwing als de eisen en de inzet van zorgpersoneel schriftelijk zijn afgestemd met de bevoegde autoriteiten.
 
@@ -110,6 +118,7 @@ Kan de post iemand niet zelf helpen? Dan komt er een vaste verwijsroute. Brufut 
 ## Goed om te weten
 
 <div class="questions">
+<details><summary>Van wie is het gebouw?</summary><p>Het terrein van de voormalige Wilma's School is geschonken aan het dorpscomité van Tintinto en is alleen bedoeld voor de medische post. Het dorp is eigenaar en zorgt na de bouw voor het onderhoud.</p></details>
 <details><summary>Wanneer gaat de medische post open?</summary><p>Dat weten we nog niet. Eerst moeten het plan, de goedkeuring en het zorgpersoneel rond zijn. Nieuws lees je op deze pagina en in onze nieuwsbrief.</p></details>
 <details><summary>Waarom staat er nog geen bedrag?</summary><p>We noemen liever geen bedrag dat we niet kunnen onderbouwen. Zodra de lokale offertes binnen zijn, zetten we ze hierboven.</p></details>
 <details><summary>Is mijn gift aftrekbaar?</summary><p>Stichting Bonfari is een ANBI, dus vaak wel. Op de <a href="/doneren/">donatiepagina</a> zie je welke regels gelden.</p></details>

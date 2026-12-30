@@ -79,7 +79,7 @@ collections:
                     [
                         { label: "author", name: "author", i18n: duplicate, widget: "string", default: "Stichting Bonfari", required: True},
                         { label: "image", name: "image", i18n: duplicate, widget: "string", default: "sun", required: True},
-                        { label: "Eigen deelplaatje (leeg = automatisch)", name: "share_image", i18n: duplicate, widget: "string", required: false},
+                        { label: "Eigen deelplaatje (leeg = automatisch)", name: "share_image", i18n: true, widget: "string", required: false},
                         { label: "Andere foto bovenaan de pagina", name: "header_image", i18n: duplicate, widget: "string", required: false},
                         { label: "afgerond", name: "afgerond", i18n: duplicate, widget: "boolean", default: false},
                         { label: "Omschrijving bij overboeking", name: "reference", i18n: duplicate, widget: "string", required: false},
