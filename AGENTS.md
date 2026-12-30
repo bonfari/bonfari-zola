@@ -17,7 +17,7 @@ Posts and projects end in `.nl.md` because the CMS needs it.
 When you add or change text:
 
 1. Change both files in the same commit. Keep the same file name, date and `draft` value.
-2. Keep amounts, dates, bank details, links and `reference` the same. Donors use one transfer description.
+2. Keep amounts, dates, bank details, links and `reference` the same. Donors use one transfer description. Only `share_image` may differ, because the title is printed on the picture.
 3. In English, link to `/en/...`. Mark a link to a Dutch document with "(in Dutch)".
 4. Leave quotes and letters that are already in English as they are.
 5. In a post, `project` is the Dutch project title in both files. Budget `status` and `taxonomies.type` also stay Dutch: the templates translate them.
